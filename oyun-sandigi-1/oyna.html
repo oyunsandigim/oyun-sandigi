@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Oyun Sandığı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tarayıcıda oynanan ücretsiz oyunlar.">
+<meta property="og:title" content="Oyun Sandığı"><meta property="og:description" content="Tarayıcıda oynanan ücretsiz oyunlar."><meta property="og:image" content="kapak/paylas.jpg">
+<meta name="theme-color" content="#e0261f"><link rel="icon" href="ikon.svg"><link rel="stylesheet" href="stil.css"></head>
+<body class="oynasayfa"><header class="ust"><div class="kap"><a class="logo" href="./"><svg viewBox="0 0 58 52" aria-hidden="true"><path d="M7 25C7 9 15 4 29 4s22 5 22 21z" fill="#8a4b16" stroke="#33100c" stroke-width="4"/><rect x="4" y="24" width="50" height="24" rx="4" fill="#b8681f" stroke="#33100c" stroke-width="4"/><path d="M14 6v42M44 6v42" stroke="#ffc21a" stroke-width="5"/><rect x="22" y="19" width="14" height="16" rx="3" fill="#ffc21a" stroke="#33100c" stroke-width="3"/><circle cx="29" cy="27" r="2.6" fill="#33100c"/></svg><span>Oyun Sandığı</span></a><span class="ad" id="ad"></span><button class="dugme" id="tam" type="button" hidden>Tam ekran</button></div></header>
+<main class="sahne" id="sahne" style="padding:0"><div class="giris" id="giris"><div><h1 id="h"></h1><p id="a"></p><p class="uyari" id="u" hidden></p><button class="basla" id="b" type="button">Oyna</button><ul class="tuslar" id="t"></ul><p class="kucuk" id="n" hidden></p></div></div></main>
+<script src="oyunlar.js"></script><script>{
+const $ = i => document.getElementById(i), o = OYUNLAR.find(x => x.id === new URLSearchParams(location.search).get('o'));
+if (!o) location.replace('./'); else {
+  document.title = o.ad + ' | Oyun Sandığı'; $('ad').textContent = $('h').textContent = o.ad; $('a').textContent = o.aciklama; $('giris').style.setProperty('--r', `url("${o.kapak[0]}")`);
+  if (o.uyari) { $('u').textContent = o.uyari; $('u').hidden = false; } if (o.not) { $('n').textContent = o.not; $('n').hidden = false; }
+  if (!matchMedia('(pointer:coarse)').matches) $('t').append(...(o.kontrol || []).map(([k, v]) => { const l = document.createElement('li'), d = document.createElement('kbd'); d.textContent = k; l.append(d, v); return l; }));
+  $('b').onclick = () => {
+    const f = document.createElement('iframe'); f.src = 'oyunlar/' + o.id + '/index.html'; f.title = o.ad; f.allow = 'fullscreen; autoplay; gamepad'; f.onload = () => f.contentWindow?.focus(); $('sahne').replaceChildren(f); $('tam').hidden = !document.fullscreenEnabled;
+    try { const s = JSON.parse(localStorage.getItem('sandik_son')) || []; localStorage.setItem('sandik_son', JSON.stringify([o.id, ...s.filter(i => i !== o.id)].slice(0, 10))); } catch {}
+  };
+  $('tam').onclick = async () => { try { await $('sahne').requestFullscreen(); } catch {} $('sahne').querySelector('iframe')?.contentWindow?.focus(); };
+}
+}</script></body></html>
