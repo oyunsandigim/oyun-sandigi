@@ -1,0 +1,1824 @@
+{
+"mats": {
+"brick_white": {
+"tex": "brick",
+"color": "#a59e8f",
+"accent": "#76695c",
+"rough": 0.95,
+"metal": 0.0,
+"bump": 1.2,
+"size": 1.4
+},
+"plaster_red": {
+"tex": "plaster",
+"color": "#7a2c22",
+"accent": "#8d6a5a",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 2,
+"size": 2
+},
+"plaster_ceil": {
+"tex": "plaster",
+"color": "#a39c8c",
+"accent": "#8a7f6c",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 0.7,
+"size": 2
+},
+"plaster_white": {
+"tex": "plaster",
+"color": "#b9b2a3",
+"accent": "#a59c89",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 0.7,
+"size": 2
+},
+"plaster_blue": {
+"tex": "plaster",
+"color": "#5a7274",
+"accent": "#6f7d78",
+"rough": 0.95,
+"metal": 0.0,
+"bump": 0.7,
+"size": 2
+},
+"plaster_ext": {
+"tex": "plaster",
+"color": "#a9a69c",
+"accent": "#6f6a5c",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 1.1,
+"size": 2
+},
+"concrete": {
+"tex": "concrete",
+"color": "#7d7a73",
+"accent": "#5b564c",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.5,
+"size": 2.7
+},
+"stone_wall": {
+"tex": "stone_blocks",
+"color": "#8a8274",
+"accent": "#5f5b4c",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.3,
+"size": 2
+},
+"stone_step": {
+"tex": "stone",
+"color": "#7c766a",
+"accent": "#59564c",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 1.8
+},
+"granite": {
+"tex": "granite",
+"color": "#77746d",
+"accent": "#4f4c47",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 1
+},
+"brick": {
+"tex": "brick",
+"color": "#84503c",
+"accent": "#6b5a4c",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 1.4
+},
+"floor_planks": {
+"tex": "wood_planks",
+"color": "#5c4632",
+"accent": "#7b6048",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2
+},
+"ceil_planks": {
+"tex": "wood_planks",
+"color": "#8b8371",
+"accent": "#6b5138",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2
+},
+"beam": {
+"tex": "dark_wood",
+"color": "#4a3423",
+"accent": "#5a3b28",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 3,
+"size": 2
+},
+"roof_tiles": {
+"tex": "roof_tiles",
+"color": "#7a4230",
+"accent": "#5a4a3a",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2.5
+},
+"tiles_floor": {
+"tex": "checker_tiles",
+"color": "#8a8578",
+"accent": "#3c3f40",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 1.6
+},
+"wood": {
+"tex": "wood",
+"color": "#8a5f3a",
+"accent": "#7a4b2a",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 2,
+"size": 1
+},
+"wood_dark": {
+"tex": "wood",
+"color": "#4a2c1a",
+"accent": "#5a3520",
+"rough": 0.65,
+"metal": 0.0,
+"bump": 2,
+"size": 1
+},
+"wood_worn": {
+"tex": "dark_wood",
+"color": "#6e543c",
+"accent": "#7d5a3c",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 3,
+"size": 2
+},
+"wood_painted_green": {
+"tex": "wood_planks",
+"color": "#3e5648",
+"accent": "#7a6248",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2
+},
+"wood_painted_white": {
+"tex": "wood_planks",
+"color": "#a8a294",
+"accent": "#7a6a54",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2
+},
+"wood_painted_blue": {
+"tex": "wood_planks",
+"color": "#345064",
+"accent": "#7a6248",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2
+},
+"iron_cast": {
+"tex": "tarnished_metal",
+"color": "#2a2928",
+"accent": "#3a2a20",
+"rough": 0.85,
+"metal": 0.75,
+"bump": 3,
+"size": 0.8
+},
+"iron_black": {
+"tex": "steel",
+"color": "#232323",
+"accent": "#30261f",
+"rough": 0.9,
+"metal": 0.6,
+"bump": 3,
+"size": 1
+},
+"steel": {
+"tex": "steel",
+"color": "#9a9da0",
+"accent": "#8a8a88",
+"rough": 0.75,
+"metal": 1.0,
+"bump": 2,
+"size": 1
+},
+"steel_worn": {
+"tex": "metal",
+"color": "#77777a",
+"accent": "#6a5a4e",
+"rough": 0.9,
+"metal": 0.9,
+"bump": 3,
+"size": 1
+},
+"brass": {
+"tex": "brass",
+"color": "#b98d43",
+"accent": "#6b4a22",
+"rough": 0.75,
+"metal": 1.0,
+"bump": 2,
+"size": 1.2
+},
+"brass_dark": {
+"tex": "bronze",
+"color": "#7a5a30",
+"accent": "#3f3420",
+"rough": 0.9,
+"metal": 0.9,
+"bump": 2,
+"size": 1
+},
+"copper": {
+"tex": "copper",
+"color": "#a8623e",
+"accent": "#5a3a2a",
+"rough": 0.9,
+"metal": 1.0,
+"bump": 2,
+"size": 1.2
+},
+"rust": {
+"tex": "rusty_metal",
+"color": "#4a4640",
+"accent": "#7a4526",
+"rough": 1.0,
+"metal": 0.35,
+"bump": 2,
+"size": 1.2
+},
+"diamond_plate": {
+"tex": "diamond_plate",
+"color": "#6c6c6a",
+"accent": "#5a4a3c",
+"rough": 0.9,
+"metal": 0.85,
+"bump": 1.0,
+"size": 0.5
+},
+"paint_grey": {
+"tex": "rusty_metal",
+"color": "#6a716e",
+"accent": "#5e3a24",
+"rough": 0.75,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"paint_green": {
+"tex": "rusty_metal",
+"color": "#3b5546",
+"accent": "#5e3a24",
+"rough": 0.75,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"paint_red": {
+"tex": "rusty_metal",
+"color": "#7c2a20",
+"accent": "#4a2a1c",
+"rough": 0.75,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"paint_white": {
+"tex": "rusty_metal",
+"color": "#b3b0a5",
+"accent": "#6a432a",
+"rough": 0.7,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"paint_yellow": {
+"tex": "rusty_metal",
+"color": "#a37a26",
+"accent": "#5e3a24",
+"rough": 0.75,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"enamel_white": {
+"tex": "plastic",
+"color": "#c9c6bb",
+"accent": "#a89c86",
+"rough": 0.5,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"enamel_blue": {
+"tex": "plastic",
+"color": "#27435e",
+"accent": "#1c2c3c",
+"rough": 0.5,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"leather": {
+"tex": "leather",
+"color": "#4a2e1e",
+"accent": "#2e1c12",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.4
+},
+"fabric_wool": {
+"tex": "carpet",
+"color": "#5a4a3e",
+"accent": "#3e3a3a",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.6
+},
+"fabric_linen": {
+"tex": "fabric",
+"color": "#a59a84",
+"accent": "#8a7a62",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.3
+},
+"fabric_blue": {
+"tex": "fabric",
+"color": "#2e4050",
+"accent": "#24323e",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.3
+},
+"fabric_red": {
+"tex": "carpet",
+"color": "#6a2a24",
+"accent": "#3a2a2a",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.6
+},
+"rug": {
+"tex": "carpet",
+"color": "#5e2f28",
+"accent": "#8a7450",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.6
+},
+"bakelite": {
+"tex": "plastic",
+"color": "#17130f",
+"accent": "#241c16",
+"rough": 0.55,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"plastic_grey": {
+"tex": "plastic",
+"color": "#6e6f6a",
+"accent": "#5a564c",
+"rough": 0.8,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"rubber": {
+"tex": "rubber",
+"color": "#1a1a1a",
+"accent": "#242424",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.75
+},
+"rope": {
+"tex": "rope",
+"color": "#8f7a52",
+"accent": "#6a5a3e",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.4
+},
+"paper": {
+"tex": "cardboard",
+"color": "#c4b48e",
+"accent": "#9a865e",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.5
+},
+"cardboard": {
+"tex": "cardboard",
+"color": "#8a6a46",
+"accent": "#6a5034",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.5
+},
+"wicker": {
+"tex": "wicker",
+"color": "#8a6a42",
+"accent": "#5e4426",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.6
+},
+"ceramic": {
+"tex": "plastic",
+"color": "#d0cabb",
+"accent": "#b0a48c",
+"rough": 0.35,
+"metal": 0,
+"bump": 1,
+"size": 1
+},
+"candle_wax": {
+"tex": "plastic",
+"color": "#d8cba4",
+"accent": "#c0ae80",
+"rough": 0.7,
+"metal": 0,
+"bump": 1,
+"size": 1
+},
+"coal": {
+"tex": "stone",
+"color": "#161514",
+"accent": "#0e0d0c",
+"rough": 0.9,
+"metal": 0,
+"bump": 2,
+"size": 1.8
+},
+"soot": {
+"tex": "concrete",
+"color": "#141210",
+"accent": "#0c0b0a",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2.7
+},
+"hammer_grey": {
+"tex": "leather",
+"color": "#66706e",
+"accent": "#5b6461",
+"rough": 0.55,
+"metal": 0.25,
+"bump": 0.7,
+"size": 0.11
+},
+"panel_grey": {
+"tex": "plastic",
+"color": "#8b918a",
+"accent": "#747a72",
+"rough": 0.62,
+"metal": 0.1,
+"bump": 2,
+"size": 0.3
+},
+"plastic_black": {
+"tex": "plastic",
+"color": "#1d1d1c",
+"accent": "#2a2826",
+"rough": 0.7,
+"metal": 0,
+"bump": 2,
+"size": 0.25
+},
+"plastic_silver": {
+"tex": "steel",
+"color": "#a3a39c",
+"accent": "#8d8b82",
+"rough": 0.75,
+"metal": 0.7,
+"bump": 1,
+"size": 0.3
+},
+"chrome": {
+"tex": "steel",
+"color": "#c4c6c6",
+"accent": "#b0b0ad",
+"rough": 0.38,
+"metal": 1.0,
+"bump": 0.5,
+"size": 0.3
+},
+"brass_fine": {
+"tex": "brass",
+"color": "#bd9150",
+"accent": "#8a6636",
+"rough": 0.62,
+"metal": 1.0,
+"bump": 0.7,
+"size": 0.45
+},
+"brass_aged": {
+"tex": "brass",
+"color": "#8f6c38",
+"accent": "#54422a",
+"rough": 0.95,
+"metal": 0.95,
+"bump": 1.1,
+"size": 0.35
+},
+"iron_old": {
+"tex": "tarnished_metal",
+"color": "#38342f",
+"accent": "#5a3a26",
+"rough": 0.9,
+"metal": 0.7,
+"bump": 3,
+"size": 0.2
+},
+"lantern_red": {
+"tex": "rusty_metal",
+"color": "#7a2217",
+"accent": "#4e2519",
+"rough": 0.62,
+"metal": 0.1,
+"bump": 1.5,
+"size": 0.55
+},
+"wood_fine": {
+"tex": "wood",
+"color": "#5a321c",
+"accent": "#6b3e22",
+"rough": 0.5,
+"metal": 0.0,
+"bump": 1.5,
+"size": 0.4
+},
+"leather_fine": {
+"tex": "leather",
+"color": "#50301d",
+"accent": "#2e1c12",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.15
+},
+"leather_dark": {
+"tex": "leather",
+"color": "#2a1c16",
+"accent": "#181210",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.2
+},
+"page_edges": {
+"tex": "cardboard",
+"color": "#c7b283",
+"accent": "#94794c",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.12
+},
+"cassette_grey": {
+"tex": "plastic",
+"color": "#4a4641",
+"accent": "#3c3833",
+"rough": 0.6,
+"metal": 0,
+"bump": 1.5,
+"size": 0.2
+},
+"red_plastic": {
+"tex": "plastic",
+"color": "#8e2018",
+"accent": "#7a1c16",
+"rough": 0.5,
+"metal": 0,
+"bump": 1,
+"size": 0.2
+},
+"white_plastic": {
+"tex": "plastic",
+"color": "#cfc9b8",
+"accent": "#b5ab92",
+"rough": 0.55,
+"metal": 0,
+"bump": 1,
+"size": 0.2
+},
+"rock": {
+"tex": "rock",
+"color": "#5e5a52",
+"accent": "#3e4034",
+"rough": 0.85,
+"metal": 0.0,
+"bump": 1.5,
+"size": 2.7
+},
+"rock_moss": {
+"tex": "mossy_rock",
+"color": "#5a584c",
+"accent": "#3e4a2a",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 1.0,
+"size": 3
+},
+"grass": {
+"tex": "dry_grass",
+"color": "#4a4a2a",
+"accent": "#6a6238",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 1.4
+},
+"dirt": {
+"tex": "mud",
+"color": "#4a3c2c",
+"accent": "#3a3024",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 1.3
+},
+"path": {
+"tex": "flagstone",
+"color": "#75706a",
+"accent": "#4a4638",
+"rough": 0.8,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2
+},
+"gravel": {
+"tex": "gravel",
+"color": "#6a665e",
+"accent": "#4e4a42",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 1.0,
+"size": 2
+},
+"mach_green": {
+"tex": "metal",
+"color": "#2c463a",
+"accent": "#4a3a26",
+"rough": 0.62,
+"metal": 0.15,
+"bump": 2.5,
+"size": 1
+},
+"mach_grey": {
+"tex": "metal",
+"color": "#565c5a",
+"accent": "#4a3524",
+"rough": 0.7,
+"metal": 0.15,
+"bump": 2.5,
+"size": 1
+},
+"mach_red": {
+"tex": "metal",
+"color": "#6e1f17",
+"accent": "#3a2018",
+"rough": 0.65,
+"metal": 0.15,
+"bump": 2.5,
+"size": 1
+},
+"mach_marble": {
+"tex": "marble",
+"color": "#8f8c86",
+"accent": "#5a5854",
+"rough": 0.7,
+"metal": 0.0,
+"bump": 1.0,
+"size": 3
+},
+"mach_straw": {
+"tex": "dry_grass",
+"color": "#a08a4e",
+"accent": "#6f5c30",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 1.4
+},
+"mach_rail": {
+"tex": "metal",
+"color": "#4c5150",
+"accent": "#6a3a20",
+"rough": 0.95,
+"metal": 0.2,
+"bump": 2.5,
+"size": 1
+},
+"mach_copper": {
+"tex": "copper",
+"color": "#4e7a68",
+"accent": "#5a4030",
+"rough": 1.0,
+"metal": 0.35,
+"bump": 2,
+"size": 1.2
+},
+"mach_funnel": {
+"tex": "rusty_metal",
+"color": "#1c1d1e",
+"accent": "#4a2a1a",
+"rough": 0.9,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"mach_mast": {
+"tex": "rusty_metal",
+"color": "#8a7348",
+"accent": "#5e3a24",
+"rough": 0.9,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"mach_white": {
+"tex": "metal",
+"color": "#a9a69a",
+"accent": "#6f4a30",
+"rough": 0.75,
+"metal": 0.05,
+"bump": 2.5,
+"size": 1
+},
+"mach_rope": {
+"tex": "rope",
+"color": "#8a7a5c",
+"accent": "#5a4a34",
+"rough": 1.0,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.4
+},
+"mach_deck": {
+"tex": "rusty_metal",
+"color": "#4a2a22",
+"accent": "#3a2018",
+"rough": 1.0,
+"metal": 0.1,
+"bump": 1.5,
+"size": 1.2
+},
+"mach_tarp": {
+"tex": "fabric",
+"color": "#3a4034",
+"accent": "#2a2c26",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.3
+},
+"ash": {
+"tex": "concrete",
+"color": "#8a857c",
+"accent": "#5a554e",
+"rough": 1.0,
+"metal": 0,
+"bump": 2,
+"size": 2.7
+},
+"oilskin": {
+"tex": "fabric",
+"color": "#a5781c",
+"accent": "#6e4c12",
+"rough": 0.5,
+"metal": 0,
+"bump": 0.7,
+"size": 0.3
+},
+"furn_dark": {
+"tex": "wood",
+"color": "#3b2517",
+"accent": "#4b301e",
+"rough": 0.85,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"furn_worn": {
+"tex": "dark_wood",
+"color": "#5a4836",
+"accent": "#735a40",
+"rough": 1.0,
+"metal": 0,
+"bump": 3,
+"size": 2
+},
+"wool_grey": {
+"tex": "fabric",
+"color": "#4a4642",
+"accent": "#343130",
+"rough": 1.1,
+"metal": 0,
+"bump": 2,
+"size": 0.5
+},
+"wool_red": {
+"tex": "fabric",
+"color": "#5e231e",
+"accent": "#451b18",
+"rough": 1.1,
+"metal": 0,
+"bump": 2,
+"size": 0.5
+},
+"wool_cream": {
+"tex": "fabric",
+"color": "#8f8269",
+"accent": "#6e624e",
+"rough": 1.1,
+"metal": 0,
+"bump": 2,
+"size": 0.5
+},
+"ticking": {
+"tex": "fabric",
+"color": "#9a9280",
+"accent": "#6f6654",
+"rough": 1.0,
+"metal": 0,
+"bump": 2,
+"size": 0.3
+},
+"pillow_linen": {
+"tex": "fabric",
+"color": "#b3aa97",
+"accent": "#91866f",
+"rough": 1.0,
+"metal": 0,
+"bump": 2,
+"size": 0.3
+},
+"curtain_linen": {
+"tex": "fabric",
+"color": "#a89d84",
+"accent": "#87795f",
+"rough": 1.0,
+"metal": 0,
+"bump": 1.5,
+"size": 0.3
+},
+"cel_brick": {
+"tex": "brick",
+"color": "#5a4438",
+"accent": "#3b4034",
+"rough": 0.62,
+"metal": 0.0,
+"bump": 1.4,
+"size": 1.4
+},
+"cel_stone": {
+"tex": "stone_blocks",
+"color": "#625d52",
+"accent": "#3e4438",
+"rough": 0.7,
+"metal": 0.0,
+"bump": 1.5,
+"size": 2
+},
+"cel_floor": {
+"tex": "flagstone",
+"color": "#4b463e",
+"accent": "#2e302a",
+"rough": 0.55,
+"metal": 0.0,
+"bump": 1.4,
+"size": 2
+},
+"salt": {
+"tex": "snow",
+"color": "#c4c2ba",
+"accent": "#a7a296",
+"rough": 0.9,
+"metal": 0.0,
+"bump": 1.6,
+"size": 0.8
+},
+"oil_wet": {
+"tex": "fabric",
+"color": "#24251f",
+"accent": "#151613",
+"rough": 0.4,
+"metal": 0,
+"bump": 0.55,
+"size": 0.3
+},
+"patent_black": {
+"tex": "leather",
+"color": "#0e0e10",
+"accent": "#08080a",
+"rough": 0.4,
+"metal": 0,
+"bump": 0.5,
+"size": 0.2
+},
+"dead_skin": {
+"tex": "leather",
+"color": "#a3aca8",
+"accent": "#8b9596",
+"rough": 0.62,
+"metal": 0,
+"bump": 0.35,
+"size": 0.16
+},
+"trouser_wet": {
+"tex": "fabric",
+"color": "#15181d",
+"accent": "#0d0f12",
+"rough": 0.6,
+"metal": 0,
+"bump": 1.2,
+"size": 0.3
+},
+"eye_black": {
+"tex": "leather",
+"color": "#060608",
+"accent": "#040405",
+"rough": 0.16,
+"metal": 0,
+"bump": 0.05,
+"size": 0.4
+},
+"cap_navy": {
+"tex": "fabric",
+"color": "#1b2430",
+"accent": "#12181f",
+"rough": 1.0,
+"metal": 0,
+"bump": 2,
+"size": 0.3
+},
+"cork": {
+"tex": "cardboard",
+"color": "#6e5236",
+"accent": "#4a3624",
+"rough": 1.0,
+"metal": 0,
+"bump": 3,
+"size": 0.5
+},
+"door_iron": {
+"tex": "rusty_metal",
+"color": "#46504e",
+"accent": "#49352a",
+"rough": 0.8,
+"metal": 0.15,
+"bump": 1.5,
+"size": 1.6
+},
+"net_core": {
+"tex": "fabric",
+"color": "#1c2420",
+"accent": "#141a16",
+"rough": 1.1,
+"metal": 0.0,
+"bump": 1.0,
+"size": 0.3
+},
+"straw": {
+"tex": "thatch",
+"color": "#96794a",
+"accent": "#6a5230",
+"rough": 1.0,
+"metal": 0,
+"bump": 2,
+"size": 0.6
+},
+"rush_seat": {
+"tex": "wicker",
+"color": "#9a7c4a",
+"accent": "#6a5028",
+"rough": 1.0,
+"metal": 0,
+"bump": 2,
+"size": 0.5
+},
+"bark_log": {
+"tex": "bark",
+"color": "#5a4a3a",
+"accent": "#3e362c",
+"rough": 1.0,
+"metal": 0,
+"bump": 1.5,
+"size": 0.8
+},
+"wood_cut": {
+"tex": "wood",
+"color": "#a3804f",
+"accent": "#7d5a34",
+"rough": 1.0,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"wood_grey": {
+"tex": "dark_wood",
+"color": "#6a6256",
+"accent": "#4a4238",
+"rough": 1.0,
+"metal": 0,
+"bump": 3,
+"size": 2
+},
+"door_ext": {
+"tex": "dark_wood",
+"color": "#2c4746",
+"accent": "#564835",
+"rough": 0.9,
+"metal": 0,
+"bump": 3,
+"size": 2
+},
+"door_int": {
+"tex": "wood",
+"color": "#8f8b76",
+"accent": "#7a6e56",
+"rough": 0.75,
+"metal": 0,
+"bump": 3,
+"size": 1
+},
+"win_paint": {
+"tex": "dark_wood",
+"color": "#a5a192",
+"accent": "#84765f",
+"rough": 0.85,
+"metal": 0,
+"bump": 3,
+"size": 2
+},
+"enamel_teal": {
+"tex": "plastic",
+"color": "#24403f",
+"accent": "#182a2a",
+"rough": 0.5,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"enamel_red": {
+"tex": "plastic",
+"color": "#7a231c",
+"accent": "#4a1a16",
+"rough": 0.45,
+"metal": 0,
+"bump": 2,
+"size": 1
+},
+"tin": {
+"tex": "metal",
+"color": "#8a8a86",
+"accent": "#6a5038",
+"rough": 0.8,
+"metal": 0.9,
+"bump": 2,
+"size": 1
+},
+"galvanized": {
+"tex": "metal",
+"color": "#878c8e",
+"accent": "#5e564c",
+"rough": 0.95,
+"metal": 0.85,
+"bump": 2,
+"size": 1
+},
+"tea": {
+"tex": "plastic",
+"color": "#3a1206",
+"accent": "#2a0c04",
+"rough": 0.2,
+"metal": 0,
+"bump": 0,
+"size": 1
+},
+"jam": {
+"tex": "plastic",
+"color": "#4a0f14",
+"accent": "#2a080c",
+"rough": 0.3,
+"metal": 0,
+"bump": 1,
+"size": 1
+},
+"beans": {
+"tex": "pebbles",
+"color": "#8a6a48",
+"accent": "#5a3c28",
+"rough": 0.8,
+"metal": 0,
+"bump": 1.5,
+"size": 0.25
+},
+"cloth_red": {
+"tex": "fabric",
+"color": "#7a2a24",
+"accent": "#5a201c",
+"rough": 1.0,
+"metal": 0,
+"bump": 1.5,
+"size": 0.3
+},
+"cloth_green": {
+"tex": "fabric",
+"color": "#39503c",
+"accent": "#28382c",
+"rough": 1.0,
+"metal": 0,
+"bump": 1.5,
+"size": 0.3
+},
+"cloth_ochre": {
+"tex": "fabric",
+"color": "#8a6a30",
+"accent": "#6a4e24",
+"rough": 1.0,
+"metal": 0,
+"bump": 1.5,
+"size": 0.3
+}
+},
+"special": {
+"glass": {
+"kind": "glass",
+"color": "#ffffff",
+"rough": 0.05
+},
+"glass_dirty": {
+"kind": "glass",
+"color": "#c8d0c8",
+"rough": 0.25
+},
+"glass_green": {
+"kind": "glass",
+"color": "#3a6a4a",
+"rough": 0.08
+},
+"lens_glass": {
+"kind": "lens",
+"color": "#e8fff4",
+"rough": 0.02
+},
+"flame": {
+"kind": "emissive",
+"color": "#ffb060",
+"emit": 20
+},
+"bulb": {
+"kind": "emissive",
+"color": "#ffd9a0",
+"emit": 12
+},
+"led_red": {
+"kind": "emissive",
+"color": "#ff2010",
+"emit": 6
+},
+"led_green": {
+"kind": "emissive",
+"color": "#30ff50",
+"emit": 5
+},
+"dial_glow": {
+"kind": "emissive",
+"color": "#ffb45a",
+"emit": 3
+},
+"black": {
+"kind": "flat",
+"color": "#050505",
+"rough": 0.9
+},
+"mach_fuel": {
+"kind": "flat",
+"color": "#a8541a",
+"rough": 0.15
+},
+"embers": {
+"kind": "emissive",
+"color": "#ff4a10",
+"emit": 6
+}
+},
+"img": {
+"hero_atlas.webp": {
+"rough": 0.6,
+"metal": 0
+},
+"hero_brass.webp": {
+"rough": 0.38,
+"metal": 0.9
+},
+"hero_radio_dial.webp": {
+"rough": 0.5,
+"metal": 0,
+"emissive": 0.25
+},
+"hero_clock_dial.webp": {
+"rough": 0.32,
+"metal": 0
+},
+"hero_baro_dial.webp": {
+"rough": 0.4,
+"metal": 0
+},
+"hero_log_page.webp": {
+"rough": 0.92,
+"metal": 0
+},
+"hero_log_page_b.webp": {
+"rough": 0.92,
+"metal": 0
+},
+"hero_log_left.webp": {
+"rough": 0.92,
+"metal": 0
+},
+"hero_letter.webp": {
+"rough": 0.92,
+"metal": 0
+},
+"hero_news.webp": {
+"rough": 0.95,
+"metal": 0
+},
+"hero_photo_a.webp": {
+"rough": 0.35,
+"metal": 0
+},
+"hero_photo_b.webp": {
+"rough": 0.35,
+"metal": 0
+},
+"hero_photo_c.webp": {
+"rough": 0.35,
+"metal": 0
+},
+"cel_tally.webp": {
+"rough": 0.95,
+"alpha": 1
+},
+"cel_names.webp": {
+"rough": 0.8
+},
+"cel_log.webp": {
+"rough": 0.8
+},
+"hero_rules.webp": {
+"rough": 0.8
+},
+"hero_photo_k.webp": {
+"rough": 0.45
+},
+"scan:art.frame-landscape_1": {
+"c": "scan_art.frame-landscape_1_c.webp",
+"n": "scan_art.frame-landscape_1_n.webp",
+"orm": "scan_art.frame-landscape_1_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:art.frame-landscape": {
+"c": "scan_art.frame-landscape_c.webp",
+"n": "scan_art.frame-landscape_n.webp",
+"orm": "scan_art.frame-landscape_orm.webp",
+"metal": 0,
+"rough": 1
+},
+"scan:art.frame-portrait_1": {
+"c": "scan_art.frame-portrait_1_c.webp",
+"metal": 0,
+"rough": 0.5
+},
+"scan:art.frame-portrait_2": {
+"c": "scan_art.frame-portrait_2_c.webp",
+"n": "scan_art.frame-portrait_2_n.webp",
+"orm": "scan_art.frame-portrait_2_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:art.frame-small_1": {
+"c": "scan_art.frame-small_1_c.webp",
+"n": "scan_art.frame-small_1_n.webp",
+"metal": 0,
+"rough": 0.5
+},
+"scan:art.frame-small": {
+"c": "scan_art.frame-small_c.webp",
+"n": "scan_art.frame-small_n.webp",
+"orm": "scan_art.frame-small_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:bench.painted": {
+"c": "scan_bench.painted_c.webp",
+"n": "scan_bench.painted_n.webp",
+"orm": "scan_bench.painted_orm.webp",
+"metal": 0,
+"rough": 1
+},
+"scan:chair.arm-classic": {
+"c": "scan_chair.arm-classic_c.webp",
+"n": "scan_chair.arm-classic_n.webp",
+"orm": "scan_chair.arm-classic_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:chair.dining": {
+"c": "scan_chair.dining_c.webp",
+"n": "scan_chair.dining_n.webp",
+"orm": "scan_chair.dining_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:chair.shell-stacking": {
+"c": "scan_chair.shell-stacking_c.webp",
+"n": "scan_chair.shell-stacking_n.webp",
+"orm": "scan_chair.shell-stacking_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:decor.books_1": {
+"c": "scan_decor.books_1_c.webp",
+"n": "scan_decor.books_1_n.webp",
+"metal": 0,
+"rough": 0.75
+},
+"scan:decor.books": {
+"c": "scan_decor.books_c.webp",
+"n": "scan_decor.books_n.webp",
+"orm": "scan_decor.books_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:decor.pillows": {
+"c": "scan_decor.pillows_c.webp",
+"n": "scan_decor.pillows_n.webp",
+"orm": "scan_decor.pillows_orm.webp",
+"metal": 0,
+"rough": 1
+},
+"scan:decor.vase-brass": {
+"c": "scan_decor.vase-brass_c.webp",
+"n": "scan_decor.vase-brass_n.webp",
+"orm": "scan_decor.vase-brass_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:decor.vase-ceramic": {
+"c": "scan_decor.vase-ceramic_c.webp",
+"n": "scan_decor.vase-ceramic_n.webp",
+"orm": "scan_decor.vase-ceramic_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:light.pendant-industrial": {
+"c": "scan_light.pendant-industrial_c.webp",
+"n": "scan_light.pendant-industrial_n.webp",
+"orm": "scan_light.pendant-industrial_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:stool.bar-metal": {
+"c": "scan_stool.bar-metal_c.webp",
+"n": "scan_stool.bar-metal_n.webp",
+"orm": "scan_stool.bar-metal_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:table.cafe-round": {
+"c": "scan_table.cafe-round_c.webp",
+"n": "scan_table.cafe-round_n.webp",
+"orm": "scan_table.cafe-round_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:table.side-low": {
+"c": "scan_table.side-low_c.webp",
+"n": "scan_table.side-low_n.webp",
+"orm": "scan_table.side-low_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"scan:table.side-tall": {
+"c": "scan_table.side-tall_c.webp",
+"n": "scan_table.side-tall_n.webp",
+"orm": "scan_table.side-tall_orm.webp",
+"metal": 1,
+"rough": 1
+},
+"furn_kilim.webp": {
+"rough": 1
+},
+"furn_calendar.webp": {
+"rough": 0.85
+},
+"furn_chart.webp": {
+"rough": 0.85
+},
+"furn_labels.webp": {
+"rough": 0.5
+},
+"furn_spines.webp": {
+"rough": 0.7
+},
+"furn_net.webp": {
+"rough": 0.9,
+"alpha": true,
+"doubleSide": true
+},
+"furn_sign.webp": {
+"rough": 0.4
+},
+"mach_card.webp": {
+"rough": 0.9
+},
+"mach_plates.webp": {
+"rough": 0.45,
+"metal": 0.35
+},
+"mach_dials.webp": {
+"rough": 0.6
+},
+"mach_stencil.webp": {
+"rough": 0.9,
+"alpha": 1
+},
+"mach_oil.webp": {
+"rough": 0.25,
+"alpha": 1
+},
+"mach_ship_hull.webp": {
+"rough": 0.6,
+"metal": 0.1
+},
+"mach_ship_white.webp": {
+"rough": 0.65
+}
+},
+"hr": {
+"wood": [
+-0.000188,
+0.000301
+],
+"dark_wood": [
+-0.000268,
+0.000222
+],
+"wood_planks": [
+-0.006299,
+0.004298
+],
+"bark": [
+-0.020011,
+0.021101
+],
+"thatch": [
+-0.009033,
+0.008763
+],
+"metal": [
+-0.000113,
+5.6e-05
+],
+"steel": [
+-7.3e-05,
+7.2e-05
+],
+"rusty_metal": [
+-0.000303,
+0.000269
+],
+"copper": [
+-0.00014,
+4.2e-05
+],
+"bronze": [
+-0.000231,
+0.000116
+],
+"brass": [
+-0.000307,
+0.000117
+],
+"gold": [
+-3.1e-05,
+3.6e-05
+],
+"tarnished_metal": [
+-9.3e-05,
+3.6e-05
+],
+"diamond_plate": [
+-0.001002,
+0.00148
+],
+"corrugated_metal": [
+-0.003472,
+0.006667
+],
+"fabric": [
+-6.5e-05,
+7.8e-05
+],
+"carpet": [
+-0.002135,
+0.001876
+],
+"rock": [
+-0.042341,
+0.040324
+],
+"mossy_rock": [
+-0.056315,
+0.043362
+],
+"stone": [
+-0.007391,
+0.007812
+],
+"granite": [
+-0.000201,
+0.000123
+],
+"sandstone": [
+-0.009105,
+0.007685
+],
+"flagstone": [
+-0.006783,
+0.005667
+],
+"cobblestone": [
+-0.010022,
+0.009926
+],
+"stone_blocks": [
+-0.009218,
+0.007992
+],
+"slate_shingles": [
+-0.010362,
+0.009046
+],
+"brick": [
+-0.003992,
+0.002928
+],
+"roof_tiles": [
+-0.038094,
+0.024816
+],
+"concrete": [
+-0.000829,
+0.001072
+],
+"asphalt": [
+-0.00398,
+0.002198
+],
+"paving": [
+-0.005304,
+0.002211
+],
+"tiles": [
+-0.007934,
+0.002908
+],
+"plaster": [
+-0.001133,
+0.000766
+],
+"dirt": [
+-0.012394,
+0.009444
+],
+"mud": [
+-0.018332,
+0.024802
+],
+"sand": [
+-0.018339,
+0.016032
+],
+"gravel": [
+-0.008049,
+0.008391
+],
+"pebbles": [
+-0.025237,
+0.047001
+],
+"snow": [
+-0.021184,
+0.020851
+],
+"grass": [
+-0.007495,
+0.009454
+],
+"forest_floor": [
+-0.008029,
+0.008768
+],
+"lawn": [
+-0.002707,
+0.002825
+],
+"dry_grass": [
+-0.002925,
+0.00304
+],
+"moss": [
+-0.008094,
+0.003081
+],
+"leaves": [
+-0.001713,
+0.001585
+],
+"needles": [
+-0.001976,
+0.002093
+],
+"hedge": [
+-0.016434,
+0.014711
+],
+"ice": [
+-0.001653,
+0.000281
+],
+"marble": [
+-0.001236,
+0.000274
+],
+"slate": [
+-0.048771,
+0.036365
+],
+"lava": [
+-0.060836,
+0.058835
+],
+"wall_tiles": [
+-0.002188,
+0.000436
+],
+"checker_tiles": [
+-0.000452,
+7e-05
+],
+"terrazzo": [
+-0.000381,
+0.000182
+],
+"wood_floor": [
+-0.000195,
+0.000159
+],
+"parquet": [
+-0.000196,
+0.000177
+],
+"bamboo": [
+-0.010761,
+0.010342
+],
+"leather": [
+-0.000729,
+0.000666
+],
+"velvet": [
+-0.000151,
+0.000154
+],
+"wicker": [
+-0.003695,
+0.0036
+],
+"rope": [
+-0.003259,
+0.00168
+],
+"cardboard": [
+-0.000245,
+9.5e-05
+],
+"rubber": [
+-0.00038,
+0.000269
+],
+"plastic": [
+-9.9e-05,
+0.000101
+]
+},
+"size": {
+"wood": 1,
+"dark_wood": 2,
+"wood_planks": 2,
+"bark": 2,
+"thatch": 0.9,
+"metal": 1,
+"steel": 1,
+"rusty_metal": 1.2,
+"copper": 1.2,
+"bronze": 1,
+"brass": 1.2,
+"gold": 1,
+"tarnished_metal": 0.8,
+"diamond_plate": 0.5,
+"corrugated_metal": 2.7,
+"fabric": 0.3,
+"carpet": 0.6,
+"rock": 2.7,
+"mossy_rock": 3,
+"stone": 1.8,
+"granite": 1,
+"sandstone": 2,
+"flagstone": 2,
+"cobblestone": 1.5,
+"stone_blocks": 2,
+"slate_shingles": 3,
+"brick": 1.4,
+"roof_tiles": 2.5,
+"concrete": 2.7,
+"asphalt": 3,
+"paving": 2,
+"tiles": 2.4,
+"plaster": 2,
+"dirt": 2.1,
+"mud": 1.3,
+"sand": 1.5,
+"gravel": 2,
+"pebbles": 2.2,
+"snow": 2,
+"grass": 2,
+"forest_floor": 2,
+"lawn": 1.4,
+"dry_grass": 1.4,
+"moss": 1,
+"leaves": 1.6,
+"needles": 1,
+"hedge": 1.6,
+"ice": 2,
+"marble": 3,
+"slate": 2,
+"lava": 3,
+"wall_tiles": 0.6,
+"checker_tiles": 1.6,
+"terrazzo": 1,
+"wood_floor": 2,
+"parquet": 2,
+"bamboo": 1,
+"leather": 0.4,
+"velvet": 0.3,
+"wicker": 0.6,
+"rope": 0.4,
+"cardboard": 0.5,
+"rubber": 0.75,
+"plastic": 1
+}
+}

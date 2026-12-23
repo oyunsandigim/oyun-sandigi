@@ -1,0 +1,17 @@
+// Sitedeki oyunlar. Yeni oyun eklemek için: dosyalarını oyunlar/<id>/ içine koy, kapağını kapak/ içine at, buraya bir kayıt ekle.
+// En üstteki oyun ana sayfada büyük görünür.
+const OYUNLAR = [
+  {
+    id: 'son-fener',
+    ad: 'Son Fener',
+    kisa: 'Fırtınalı bir gece, terk edilmiş bir deniz feneri ve üç kere çalan bir kapı.',
+    aciklama: 'Dedenin ölümünden dokuz gün sonra Karadeniz kıyısındaki fenere dönüyorsun. Elektrik yok, telsizden kırk üç yıl önce batmış bir geminin sesi geliyor. Işığı yak, geceyi atlat. Üç farklı sonu var.',
+    kategori: ['Korku', 'Hikâyeli', '3D'],
+    eklendi: '2026-12-23',
+    kapak: ['kapak/son-fener.webp', 'kapak/son-fener-2.webp', 'kapak/son-fener-3.webp'],
+    kontrol: [['W A S D', 'Yürü'], ['Fare', 'Etrafa bak'], ['E', 'Kullan, al'], ['F', 'El feneri'], ['Shift', 'Hızlı yürü']],
+    uyari: 'Korku oyunu: karanlık sahneler ve ani sesler var. Küçüklere göre değil.',
+    not: 'İlk açılışta yaklaşık 56 MB indirir. Kulaklıkla ve bilgisayarda oynamak en iyisi, telefonda da açılır.',
+  },
+];
+const TR = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');

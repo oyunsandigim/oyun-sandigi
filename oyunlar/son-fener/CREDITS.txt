@@ -1,0 +1,14 @@
+SON FENER: third-party material
+
+Surface scans: Poly Haven and ambientCG (CC0), in the packed form of @zaisma/materials-realistic 3.0.1.
+  Required Notice: Copyright (c) 2026 Zaisma LLC (https://zaisma.com)
+  Licence of that pack: PolyForm Shield 1.0.0, https://polyformproject.org/licenses/shield/1.0.0
+Scanned books and other small props: Poly Haven (CC0), https://polyhaven.com/license
+Some recorded sound effects: fastmotion-sfx 0.7.0 sounds (CC0 1.0)
+Voices: generated with ElevenLabs
+Base body of the human figure: MakeHuman base mesh and targets (CC0 1.0); pose, clothes and cloth simulation made for this game
+three.js r180: MIT licence, Copyright 2010-2025 three.js authors
+meshoptimizer decoder: MIT licence, Arseny Kapoulkine
+Fonts: Cormorant Garamond and Barlow (SIL Open Font License 1.1)
+
+Everything else (models, story, documents, music, light baking, code) was made for this game.
