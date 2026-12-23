@@ -9,7 +9,7 @@ const OYUNLAR = [
     kategori: ['Korku', 'Hikâyeli', '3D'],
     eklendi: '2026-12-23',
     kapak: ['kapak/son-fener.webp', 'kapak/son-fener-2.webp', 'kapak/son-fener-3.webp'],
-    kontrol: [['W A S D', 'Yürü'], ['Fare', 'Etrafa bak'], ['E', 'Kullan, al'], ['F', 'El feneri'], ['Shift', 'Hızlı yürü']],
+    kontrol: [['W A S D', 'Yürü'], ['Fare', 'Etrafa bak'], ['E', 'Kullan, al'], ['F', 'El feneri'], ['Shift', 'Koş']],
     uyari: 'Korku oyunu: karanlık sahneler ve ani sesler var. Küçüklere göre değil.',
     not: 'İlk açılışta yaklaşık 56 MB indirir. Kulaklıkla ve bilgisayarda oynamak en iyisi, telefonda da açılır.',
   },

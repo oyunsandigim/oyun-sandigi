@@ -1178,6 +1178,60 @@
 "metal": 0,
 "bump": 1.5,
 "size": 0.3
+},
+"kem_coat": {
+"tex": "fabric",
+"color": "#5e583c",
+"accent": "#3a3827",
+"rough": 0.55,
+"metal": 0,
+"bump": 0.8,
+"size": 0.3
+},
+"kem_knit": {
+"tex": "fabric",
+"color": "#2b3138",
+"accent": "#1b1f25",
+"rough": 1.15,
+"metal": 0,
+"bump": 1.6,
+"size": 0.5
+},
+"kem_trouser": {
+"tex": "fabric",
+"color": "#39414b",
+"accent": "#232830",
+"rough": 0.8,
+"metal": 0,
+"bump": 1.4,
+"size": 0.3
+},
+"kem_hair": {
+"tex": "leather",
+"color": "#0e0e0e",
+"accent": "#070707",
+"rough": 0.42,
+"metal": 0,
+"bump": 0.3,
+"size": 0.16
+},
+"kem_weed": {
+"tex": "leather",
+"color": "#2a3820",
+"accent": "#151d12",
+"rough": 0.35,
+"metal": 0,
+"bump": 0.6,
+"size": 0.16
+},
+"kem_cap": {
+"tex": "fabric",
+"color": "#2a3648",
+"accent": "#1a222d",
+"rough": 0.95,
+"metal": 0,
+"bump": 2,
+"size": 0.3
 }
 },
 "special": {
@@ -1495,7 +1549,13 @@
 },
 "mach_ship_white.webp": {
 "rough": 0.65
-}
+},
+"scan:kemal": {
+"c": "kemal_c.webp",
+"n": "kemal_n.webp",
+"orm": "kemal_r.webp"
+},
+"kemal_c.webp": {}
 },
 "hr": {
 "wood": [

@@ -72,7 +72,11 @@ function patch(m, zone, o) {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = D + VERT_PARS + sh.vertexShader
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vUvM = uv*uInvSize; vUvL = vec2(uv1.x,1.-uv1.y); vWP=(modelMatrix*vec4(transformed,1.)).xyz; vWN=normalize(mat3(modelMatrix)*normal);`);
+        vUvM = uv*uInvSize; vUvL = vec2(uv1.x,1.-uv1.y); vWP=(modelMatrix*vec4(transformed,1.)).xyz; vWN=normalize(mat3(modelMatrix)*normal);`)
+      .replace('#include <skinning_vertex>', `#include <skinning_vertex>
+        #ifdef USE_SKINNING
+        vWP=(modelMatrix*vec4(transformed,1.)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal);
+        #endif`);
     let f = D + sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG_PARS);
     if (cut) f = f.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${cut}`);
     f = f.replace('#include <map_fragment>', `#include <map_fragment>
@@ -138,7 +142,11 @@ function patch(m, zone, o) {
         float al = max(material.roughness*material.roughness, .02); vec3 K=vec3(0.);
         for(int i=0;i<${NL};i++){ if(uVP[i].w<=0.) continue; vec3 L=uVP[i].xyz-vWP; float d2=dot(L,L); L*=inversesqrt(d2); float nb=dot(wN,L), w=uVP[i].w/(d2+.15); int g=uVG[i]; vec3 c=(g==0?uGrp[0]:g==1?uGrp[1]:g==2?uGrp[2]:uGrp[3])*w; irradiance += c*max((nb+.18)/1.18,0.)*.0796;
           if(nb>0.){ vec3 Hh=normalize(L+wV); float nh=saturate(dot(wN,Hh)), aa=al*al; float D_=aa/(3.14159*pow(nh*nh*(aa-1.)+1.,2.)); vlSpec += c*min(D_,30.)*.25*(material.specularColor+(1.-material.specularColor)*pow(1.-saturate(dot(L,Hh)),5.))*nb*.0796; } }
-        { float dv=length(vViewPosition), kd=clamp(dv*dv/8.,.2,2.8); reflectedLight.directDiffuse *= kd; reflectedLight.directSpecular *= kd*.42; }
+        { float dv=length(vViewPosition), kd=clamp(dv*dv/8.,.2,2.8);
+        #ifdef SCAN
+        kd=min(kd,1.35);
+        #endif
+        reflectedLight.directDiffuse *= kd; reflectedLight.directSpecular *= kd*.42; }
         { float fr=pow(1.-saturate(dot(wN,wV)),3.); reflectedLight.directDiffuse += (reflectedLight.directDiffuse+reflectedLight.directSpecular*.4)*fr*1.5; }
         if(uFc>0.){ vec3 L=cameraPosition+vec3(0.,-.42,0.)-vWP; float d2=dot(L,L); L*=inversesqrt(d2); vec3 c=vec3(1.,.93,.8)*uFc/(d2+.25); irradiance += c*(max(dot(wN,L),0.)*2.2+.08); vec3 Hh=normalize(L+wV); vlSpec += c*pow(saturate(dot(wN,Hh)),70.)*.22; }
         irradiance += uGrp[0]*uSky*(.35+1.3*max(dot(wN,uSkyDir),0.))*PI*.5 + vec3(.006,.008,.011);
