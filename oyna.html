@@ -14,6 +14,8 @@ if (!o) location.replace('./'); else {
   if (!matchMedia('(pointer:coarse)').matches) $('t').append(...(o.kontrol || []).map(([k, v]) => { const l = document.createElement('li'), d = document.createElement('kbd'); d.textContent = k; l.append(d, v); return l; }));
   $('b').onclick = () => {
     const f = document.createElement('iframe'); f.src = 'oyunlar/' + o.id + '/index.html'; f.title = o.ad; f.allow = 'fullscreen; autoplay; gamepad'; f.onload = () => f.contentWindow?.focus(); $('sahne').replaceChildren(f); $('tam').hidden = !document.fullscreenEnabled;
+    // telefonda oyun bütün ekranı kaplar; desteklemeyen telefonda (iPhone) şeridin altında oynanır
+    if (matchMedia('(pointer:coarse)').matches && document.fullscreenEnabled) $('sahne').requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
     try { const s = JSON.parse(localStorage.getItem('sandik_son')) || []; localStorage.setItem('sandik_son', JSON.stringify([o.id, ...s.filter(i => i !== o.id)].slice(0, 10))); } catch {}
   };
   $('tam').onclick = async () => { try { await $('sahne').requestFullscreen(); } catch {} $('sahne').querySelector('iframe')?.contentWindow?.focus(); };

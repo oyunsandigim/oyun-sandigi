@@ -100,3 +100,11 @@ footer p{margin-right:auto}
   .giris{background:linear-gradient(#0b0d1299,#0b0d12f2 45%),var(--r) center/cover}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* yan tutulan telefon: kısa ekran */
+@media(max-height:480px){
+  .oynasayfa .ust{border-bottom-width:3px}.oynasayfa .ust .kap{padding-block:3px}
+  .oynasayfa .logo{font-size:19px}.oynasayfa .logo svg{width:31px;height:28px}.oynasayfa .ad{font-size:16px}
+  .dugme{height:36px;padding-inline:14px}
+  .giris{padding-block:12px}.giris>div{gap:9px;max-width:620px}.giris h1{font-size:34px}
+  .giris p{font-size:16px;line-height:1.35}.giris .uyari{padding:7px 13px 4px}.basla{font-size:24px;padding:15px 46px 10px}
+}
