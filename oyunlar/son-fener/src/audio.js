@@ -33,6 +33,7 @@ const IRS = {
 const SURF = { wood: 'wood', stone: 'stone', iron: 'iron', metal: 'iron', grass: 'grass', mud: 'grass', dirt: 'grass', path: 'stone', rock: 'stone', concrete: 'stone', gravel: 'stone', water: 'water' };
 const STEP_VOL = { wood: 0.50, stone: 0.60, iron: 0.42, grass: 0.62, water: 0.55 };
 
+const HEAVY = new Set([...VOICES, ...MUSIC]);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const fin = (v, d) => (Number.isFinite(v) ? v : d);
@@ -40,12 +41,15 @@ const fin = (v, d) => (Number.isFinite(v) ? v : d);
 export class AudioSys {
   static names = { voices: VOICES, shots: SHOTS, music: MUSIC, loops: [...LOOPS].filter(n => !n.startsWith('mus_')), beds: BEDS };
 
-  constructor(base = 'assets/audio/') {
+  // lite (phones): one reverb instead of six, plain stereo panning, only audible beds run, music and speech are unpacked
+  // when needed and dropped afterwards, bigger output buffer. The full graph is too much for a phone's audio thread: it stutters.
+  constructor(base = 'assets/audio/', lite = false) {
+    this.lite = lite; this.raw = new Map();
     this.base = base.endsWith('/') ? base : base + '/';
     this.ctx = null; this.buf = new Map(); this.pending = new Map(); this.durations = {};
     this.space = 'out'; this.door = 0; this.beds = {}; this.bedMul = {}; this.master = 1;
     this.cur = null; this._want = null; this._lastStep = {}; this._foot = 1; this._voices = new Set(); this._ready = null;
-    this._musicTok = 0;
+    this._musicTok = 0; this._bedOff = {};
   }
   get unlocked() { return !!this.ctx && this.ctx.state === 'running'; }
   get time() { return this.ctx ? this.ctx.currentTime : 0; }
@@ -60,7 +64,11 @@ export class AudioSys {
       });
     }
   }
-  _decoder() {
+  _decoder(name) {
+    if (this.lite && (LOOPS.has(name) || HEAVY.has(name) && name.startsWith('mus_'))) {   // long beds and music: a third less memory
+      const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (this._off32 === undefined) try { this._off32 = new O(2, 64, 32000); } catch { this._off32 = null; }
+      if (this._off32) return this._off32;
+    }
     if (this.ctx) return this.ctx;
     const O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     return (this._off ||= new O(2, 64, 44100));
@@ -73,8 +81,9 @@ export class AudioSys {
     if (!this.pending.has(name)) {
       this.pending.set(name, (async () => {
         try {
-          const [b] = await Promise.all([this._bytes(name + '.mp3'), this._meta()]);
-          const a = await new Promise((ok, no) => { const p = this._decoder().decodeAudioData(b, ok, no); if (p && p.then) p.then(ok, no); });
+          const [b0] = await Promise.all([this.raw.get(name) || this._bytes(name + '.mp3'), this._meta()]); let b = b0;
+          if (this.lite && HEAVY.has(name)) { this.raw.set(name, b0); b = b0.slice(0); }   // decoding empties its input
+          const a = await new Promise((ok, no) => { const p = this._decoder(name).decodeAudioData(b, ok, no); if (p && p.then) p.then(ok, no); });
           this.buf.set(name, a); return a;
         } catch (e) { console.warn('[audio]', name, e && e.message); return null; } finally { this.pending.delete(name); }
       })());
@@ -85,8 +94,8 @@ export class AudioSys {
   async preload(names, onProgress) {
     const list = names && names.length ? [...new Set(names)] : [...SHOTS, ...LOOPS, ...VOICES, ...MUSIC.filter(m => !LOOPS.has(m))];
     let done = 0, i = 0;
-    const work = async () => { while (i < list.length) { const n = list[i++]; await this.load(n); onProgress && onProgress(++done, list.length, n); } };
-    await Promise.all(Array.from({ length: 5 }, work));
+    const work = async () => { while (i < list.length) { const n = list[i++]; if (this.lite && HEAVY.has(n)) { if (!this.raw.has(n)) await this._bytes(n + '.mp3').then(b => this.raw.set(n, b), () => {}); } else await this.load(n); onProgress && onProgress(++done, list.length, n); } };
+    await Promise.all(Array.from({ length: this.lite ? 2 : 5 }, work));
   }
   duration(name) { return this.durations[name] || (this.buf.get(name) ? this.buf.get(name).duration - (LOOPS.has(name) ? 0.35 : 0) : 0); }
 
@@ -95,10 +104,10 @@ export class AudioSys {
   async unlock() {
     if (!this.ctx) {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return false;
-      this.ctx = new C({ latencyHint: 'interactive' }); this._build();
+      this.ctx = new C({ latencyHint: this.lite ? 0.1 : 'interactive' }); this._build();
     }
     if (this.ctx.state !== 'running') { try { await this.ctx.resume(); } catch { /* needs a gesture */ } }
-    for (const n of BEDS) this._startBed(n);
+    if (this.lite) this._apply(1.5); else for (const n of BEDS) this._startBed(n);
     if (this._want) { const w = this._want; this._want = null; this.music(w[0], w[1]); }
     return this.ctx.state === 'running';
   }
@@ -117,8 +126,14 @@ export class AudioSys {
     this.outShot = this._g(1, this.wall);
     // one convolver per space, cross-faded returns
     this.send = this._g(1); this.rooms = {};
-    for (const k in IRS) { const v = c.createConvolver(); v.normalize = false; v.buffer = this._ir(...IRS[k]); const g = this._g(0, this.duckSfx); this.send.connect(v); v.connect(g); this.rooms[k] = g; }
+    if (!this.lite) for (const k in IRS) { const v = c.createConvolver(); v.normalize = false; v.buffer = this._ir(...IRS[k]); const g = this._g(0, this.duckSfx); this.send.connect(v); v.connect(g); this.rooms[k] = g; }
     this._apply(0.05);
+  }
+  /** lite: a single convolver for the room the player is in; the old one is unplugged once it has faded */
+  _room(k, t) {
+    if (this._roomK === k) return; this._roomK = k; const c = this.ctx, old = this.rooms;
+    for (const n in old) { const { g, v } = old[n]; this._to(g.gain, 0, t); setTimeout(() => { try { this.send.disconnect(v); } catch { /* */ } v.disconnect(); g.disconnect(); }, t * 1500 + 200); }
+    const v = c.createConvolver(), g = this._g(0, this.duckSfx), p = IRS[k]; v.normalize = false; v.buffer = (this._irs ||= {})[k] ||= this._ir(Math.min(p[0], 1.5), p[1], p[2], p[3]); this.send.connect(v); v.connect(g); this._to(g.gain, SPACES[k].wet, t); this.rooms = { [k]: { g, v } };
   }
   _ir(rt, size, hf, early) {
     const c = this.ctx, sr = c.sampleRate, n = Math.ceil(sr * rt * 1.1), b = c.createBuffer(2, n, sr);
@@ -142,7 +157,7 @@ export class AudioSys {
     if (t <= 0) param.setValueAtTime(v, n); else param.setTargetAtTime(v, n, t / 4);
   }
   _panner(pos, o = {}) {
-    const p = this.ctx.createPanner(); p.panningModel = o.hrtf === false ? 'equalpower' : 'HRTF'; p.distanceModel = 'inverse';
+    const p = this.ctx.createPanner(); p.panningModel = this.lite || o.hrtf === false ? 'equalpower' : 'HRTF'; p.distanceModel = 'inverse';
     p.refDistance = o.ref ?? 2; p.rolloffFactor = o.rolloff ?? 1; p.maxDistance = o.max ?? 5000; this._pos(p, pos); return p;
   }
   _pos(p, v) {
@@ -155,8 +170,9 @@ export class AudioSys {
     const g = this._g(fadeIn > 0 ? 0 : vol), dest = bus || (OUTDOOR.test(name) ? this.outShot : this.bus.sfx);
     let node = src, lp = null, pn = null;
     if (loop) { const L = this.durations[name] || buffer.duration - 0.35; src.loop = true; src.loopStart = PAD; src.loopEnd = PAD + L; offset = PAD + (offset % L); }
-    lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = lowpass || 21000; lp.Q.value = 0.3; node.connect(lp); lp.connect(g); node = g;
-    if (pos) { pn = this._panner(pos, { ref, rolloff, hrtf }); node.connect(pn); node = pn; }
+    if (!this.lite || lowpass) { lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = lowpass || 21000; lp.Q.value = 0.3; node.connect(lp); node = lp; }
+    node.connect(g); node = g; let lastV = vol;
+    if (pos) { pn = this._panner(pos, { ref, rolloff, hrtf }); if (this.lite) { const m = this._g(1.55); node.connect(m); node = m; } node.connect(pn); node = pn; }   // plain panning is 4 dB quieter than HRTF
     else if (pan) { const s = c.createStereoPanner ? c.createStereoPanner() : null; if (s) { s.pan.value = clamp(pan, -1, 1); node.connect(s); node = s; } }
     node.connect(dest);
     const w = reverb ?? (bus && bus !== this.bus.sfx ? 0 : pos ? 0.28 : 0.16);
@@ -165,13 +181,13 @@ export class AudioSys {
     if (fadeIn > 0) { g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + fadeIn); }
     const h = {
       name, duration: buffer.duration / rate, source: src, gain: g, ended: false,
-      setVolume: (v, fade = 0.15) => { if (!h.ended) this._to(g.gain, v, fade); return h; },
+      setVolume: (v, fade = 0.15) => { if (this.lite && Math.abs(v - lastV) < 0.004 && (v > 0 || lastV === 0)) return h; lastV = v; if (!h.ended) this._to(g.gain, v, fade); return h; },
       setRate: (r, fade = 0.15) => { if (!h.ended) this._to(src.playbackRate, r, fade); return h; },
-      setLowpass: (hz, fade = 0.15) => { if (!h.ended) this._to(lp.frequency, clamp(hz, 20, 21000), fade); return h; },
+      setLowpass: (hz, fade = 0.15) => { if (!h.ended && lp) this._to(lp.frequency, clamp(hz, 20, 21000), fade); return h; },
       setPosition: p => { if (pn) this._pos(pn, p); return h; },
       stop: (fade = 0.08) => { if (h.ended || h.stopping) return; h.stopping = true; this._to(g.gain, 0, fade); try { src.stop(c.currentTime + fade * 1.6 + 0.02); } catch { /* */ } },
     };
-    src.onended = () => { h.ended = true; for (const n of [src, lp, g, pn, sg]) n && n.disconnect(); onEnd && onEnd(); };
+    src.onended = () => { h.ended = true; for (const n of [src, lp, g, pn, sg]) n && n.disconnect(); if (this.lite && HEAVY.has(name) && !(this.cur && this.cur.name === name && this.cur.h !== h && !this.cur.h.ended)) this.buf.delete(name); onEnd && onEnd(); };
     return h;
   }
   /** same handle shape, usable before the file has finished loading */
@@ -236,13 +252,21 @@ export class AudioSys {
   setBed(name, mul, fade = 2) { this.bedMul[name] = mul; if (this.ctx) this._apply(fade); }
   _apply(t) {
     if (!this.ctx) return; const s = SPACES[this.space], o = SPACES.out, d = this.space === 'out' ? 0 : this.door * 0.65;
-    for (const n of BEDS) { const h = this.beds[n]; if (h && h.setVolume) h.setVolume(lerp(s.mix[n] || 0, o.mix[n] || 0, d) * (this.bedMul[n] ?? 1), t); }
+    for (const n of BEDS) {
+      const h = this.beds[n], v = lerp(s.mix[n] || 0, o.mix[n] || 0, d) * (this.bedMul[n] ?? 1); if (h && h.setVolume) h.setVolume(v, t);
+      if (!this.lite) continue; clearTimeout(this._bedOff[n]);
+      if (v > 0) { if (!h) this._startBed(n); } else if (h && h.stop) this._bedOff[n] = setTimeout(() => { if (this.beds[n] === h) { delete this.beds[n]; h.stop(0.1); } }, t * 1500 + 1500);
+    }
     const lp = Math.exp(lerp(Math.log(s.lp), Math.log(o.lp), d)); this._to(this.wall.frequency, lp, t); this._to(this.wall2.frequency, Math.min(20000, lp * 1.6), t);
     this._to(this.outShot.gain, lerp(s.og, 1, d), t);
-    for (const k in this.rooms) this._to(this.rooms[k].gain, k === this.space ? s.wet : 0, t);
+    if (this.lite) this._room(this.space, t); else for (const k in this.rooms) this._to(this.rooms[k].gain, k === this.space ? s.wet : 0, t);
   }
   setListener(pos, fwd, up = { x: 0, y: 1, z: 0 }) {
     if (!this.ctx) return; const l = this.ctx.listener;
+    if (this.lite && l.positionX) {   // plain values, and only when something moved: automation makes every panner work per sample
+      const a = [pos.x, pos.y, pos.z, fwd.x, fwd.y, fwd.z, up.x, up.y, up.z].map(v => fin(v, 0)), o = this._lis; if (o && a.every((v, i) => Math.abs(v - o[i]) < 0.012)) return; this._lis = a;
+      l.positionX.value = a[0]; l.positionY.value = a[1]; l.positionZ.value = a[2]; l.forwardX.value = a[3]; l.forwardY.value = a[4]; l.forwardZ.value = a[5]; l.upX.value = a[6]; l.upY.value = a[7]; l.upZ.value = a[8]; return;
+    }
     if (l.positionX) {
       const t = this.ctx.currentTime, k = 0.02, s = (p, v) => p.setTargetAtTime(fin(v, 0), t, k);
       s(l.positionX, pos.x); s(l.positionY, pos.y); s(l.positionZ, pos.z);

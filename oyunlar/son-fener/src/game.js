@@ -4,6 +4,7 @@ import { TH, PHS, H0 } from './player.js';
 import { Kemal } from './kemal.js';
 import { Act4 } from './act4.js';
 import { Scares } from './scares.js';
+import { Goals } from './goals.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), wait = s => new Promise(r => setTimeout(r, s * 1000)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 const TAU = Math.PI * 2, AX = { x: V(1, 0, 0), y: V(0, 1, 0), z: V(0, 0, 1) }, Q1 = new THREE.Quaternion();
 export class Game {
@@ -37,7 +38,7 @@ export class Game {
   interact() {
     const S = this.S, ui = this.ui, a = this.a, on = o => this.on(o); const T = .8;
     on({ id: 'door', pos: V(-5, 1.05, 3.0), label: () => S.key ? 'Kapıyı aç' : 'Kapıyı dene', when: () => S.step < 2, use: async () => {
-      if (!S.key) { a.play('door_locked'); ui.toast('Kilitli. Dedem anahtarı hep fırtına fenerinin dibine saklardı.'); return; }
+      if (!S.key) { S.tried = 1; a.play('door_locked'); ui.toast('Kilitli. Dedem anahtarı hep fırtına fenerinin dibine saklardı.'); return; }
       this.lockdo(async () => { a.play('key_turn'); await wait(.9); a.play('door_heavy', { pos: V(-5, 1, 3) }); this.p.doors.ext.off = true; a.setSpace?.('house', 2); await this.swing('door.leaf', 1.75, 1.8); this.frontOpen = true; S.step = 2; ui.items(this.inv()); ui.objective('Bir ışık bul'); this.save('house'); await wait(1); if (!this.w.torchOn) ui.toast(this.p.touch ? 'El feneri: Fener düğmesi' : 'El feneri: F'); }); } });
     on({ id: 'doorin', pos: V(-5, 1.05, 2.7), label: () => this.frontOpen ? 'Kapıyı kapat' : 'Kapıyı aç', when: () => S.step >= 2 && (S.sc.closed || S.sc.shut) && !this.choice && !this.ending && this.p.pos.y < 2, use: () => this.sc.frontDoor() });
     on({ id: 'key', r: 2.4, pos: () => this.wp('key_s0', V(-4.12, 0, 3.62)), label: 'Anahtarı al', when: () => !S.key, use: () => { S.key = 1; a.play('key_pick'); this.hide('key'); ui.items(this.inv()); ui.toast('Paslı bir anahtar. Üstünde “FENER” yazıyor.'); ui.objective('Fener evine gir'); } });
@@ -106,7 +107,7 @@ export class Game {
   startGen() {
     const S = this.S, a = this.a, ui = this.ui, pos = V(-12.55, .9, -1.4);
     if (!S.fuel) { a.play('gen_fail', { pos }); return ui.toast('Dönüyor ama ateşlemiyor. Depo boş.'); }
-    if (S.step === 12 && !S.valve) { a.play('gen_fail', { pos }); ui.toast('Dönüyor ama yakıt gelmiyor. Kırmızı boru döşemenin altına iniyor.', 4.5); ui.objective('Açık kapaktan aşağı in, yakıt vanasını aç'); return; }
+    if (S.step === 12 && !S.valve) { a.play('gen_fail', { pos }); ui.toast('Dönüyor ama yakıt gelmiyor. Kırmızı boru döşemenin altına iniyor.', 4.5); S.dry = 1; ui.objective('Açık kapaktan aşağı in, yakıt vanasını aç'); return; }
     if (S.br.some(x => x)) { a.play('gen_fail', { pos }); return ui.toast('Yük altında çalışmıyor. Önce bütün şalterler inmeli.'); }
     this.lockdo(async () => { a.play('gen_start', { pos }); await wait(3.9); S.gen = 1; this.genLoop = a.loop('generator_loop', { pos, vol: .7 }); this.p.shake = .5; await wait(.6); ui.objective('Şalterleri talimattaki sırayla kaldır'); if (S.step < 3) S.step = 3; this.hseen = 0; });
   }
@@ -212,6 +213,7 @@ export class Game {
     const st = this.station, cam = this.cam;
     if (st) { st.k = Math.min(1, st.k + dt / .7); const k = st.k * st.k * (3 - 2 * st.k); st.tick?.(dt); if (this.station === st) { const sw = V(Math.sin(t * .7) * .002, Math.sin(t * .93) * .002, 0).multiplyScalar(st.free ? 5 : 1); cam.position.lerpVectors(st.from.p, st.pos, k).add(sw); cam.quaternion.slerpQuaternions(st.from.q, st.q, k); this.setFov(lerp(st.from.f, st.fov, k)); if (this.p.shake > .02) { cam.position.x += Math.sin(t * 47) * .02 * this.p.shake; cam.position.y += Math.sin(t * 39) * .02 * this.p.shake; this.p.shake *= Math.exp(-dt * 1.6); } } const m = st.mark?.(); if (m) this.promptWorld(m[0], m[1], 'E', 0, 34); else this.ui.prompt(null); }
     else if (this.p.enabled && !this.ui.docClose) this.pick(dt); else { this.ui.prompt(null); this.cur = null; }
+    this.marks(dt);
     this.parts(dt, t);
     // someone is standing on the gallery during the first close strike
     if (!this.seenFig && this.S.step < 2 && this.p.enabled && this.p.pos.z < 25.5 && this.p.pos.z > 9) { const d = V(0, 0, -1).applyQuaternion(cam.quaternion), q = V(-3.35, TH + 1, .9).sub(cam.position).normalize(); if (d.dot(q) > .86) { this.seenFig = 1; this.fig.show(-3.35, TH, .9); this.w.strike(1.15, .85); } }
@@ -243,4 +245,4 @@ export class Game {
   }
   radioGlow(on) { const d = this.n('radio.dial'); if (!d) return; d.traverse(m => { if (m.isMesh && m.material.map) { if (!m.userData.gl) { m.material = m.material.clone(); m.material.onBeforeCompile = m.material.onBeforeCompile; m.userData.gl = 1; m.material.emissiveMap = m.material.map; m.material.emissive = new THREE.Color('#ffb45a'); } m.material.emissiveIntensity += ((on ? .55 : 0) - m.material.emissiveIntensity) * .1; } }); }
 }
-Object.assign(Game.prototype, Act4);
+Object.assign(Game.prototype, Act4, Goals);

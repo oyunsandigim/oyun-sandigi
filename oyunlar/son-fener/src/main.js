@@ -26,7 +26,7 @@ const nullAudio = { unlock: async () => {}, preload: async () => {}, play: () =>
 (async () => {
   let pw = 0, pe = 0; const prog = () => { $('#bar i').style.width = Math.round((pw * .7 + pe * .3) * 100) + '%'; };
   try {
-    const am = await import('./audio.js').catch(e => (console.warn('audio', e), null)); audio = am ? new am.AudioSys(base + 'audio/') : nullAudio;
+    const am = await import('./audio.js').catch(e => (console.warn('audio', e), null)); audio = am ? new am.AudioSys(base + 'audio/', coarse) : nullAudio;
     await world.load(p => { pw = p; prog(); }); $('#load').textContent = 'Fırtına yaklaşıyor…';
     const em = await import('./exterior.js'); const REEFS = em.REEFS || [{ x: 150, z: -190 }, { x: 10, z: -240 }, { x: -150, z: -190 }];
     const had = new Set(scene.children); ext = await em.createExterior({ THREE, scene, renderer: r, camera: cam, quality: q.ext, assets: base, mats: null, shared: G }); const xg = new THREE.Group(); for (const o of [...scene.children]) if (!had.has(o) && o.isGroup) { scene.remove(o); xg.add(o); } scene.add(xg); pe = .7; prog(); player.ground = (x, z) => ext.heightAt(x, z);
@@ -69,6 +69,7 @@ let bright = 1.1; { const b = $('#bri'); try { bright = +(localStorage.getItem('
 player.wantLock = () => { if (started && !coarse && !ui.docClose && !ui.choosing) player.lock(); };
 $('#doc').addEventListener('click', () => ui.docClose?.()); $('#back').onclick = () => game?.leave(); $('#lamp').onclick = () => game?.torch(); { const u = $('#use'); const d = e => { e.preventDefault(); if (game?.ui.docClose) return; if (game?.station) game.station.use?.(); else game?.useDown(true); }; u.addEventListener('pointerdown', d); ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => u.addEventListener(n, () => game?.useDown(false))); }
 { const s = $('#stick'), k = s.querySelector('i'); let id = null; const mv = e => { if (e.pointerId !== id) return; const b = s.getBoundingClientRect(); let x = (e.clientX - b.left - 64) / 46, y = (e.clientY - b.top - 64) / 46; const l = Math.hypot(x, y); player.runT = l > 1.5; if (l > 1) { x /= l; y /= l; } player.move.x = x; player.move.y = -y; k.style.transform = `translate(${x * 40}px,${y * 40}px)`; }; const up = e => { if (e.pointerId !== id) return; id = null; player.move.x = player.move.y = 0; player.runT = false; k.style.transform = ''; }; s.addEventListener('pointerdown', e => { id = e.pointerId; s.setPointerCapture(id); mv(e); }); s.addEventListener('pointermove', mv); s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); }
+if (coarse) addEventListener('pointerup', () => { if (started && !paused && audio && !audio.unlocked) audio.resume?.(); }); // a call or a notification can silence the page for good on phones
 document.addEventListener('visibilitychange', () => { document.hidden ? audio?.suspend?.() : started && audio?.resume?.(); });
 let last = 0, T = 0, paused = false, raw = 16; const beam = { on: false, pos: V(0, 14.75, 0), dir: V(1, 0, 0), intensity: 0 };
 // the picture gets lighter in small steps when frames are late; it never climbs back in play, so it cannot swing to and fro
