@@ -176,7 +176,7 @@ function patch(m, zone, o) {
 export class MatLib {
   constructor(renderer, base, q) {
     this.r = renderer; this.base = base; this.q = q; this.tex = {}; this.cache = new Map(); this.imgs = {};
-    this.S = q.texSize; this.loader = new THREE.TextureLoader();
+    this.S = q.texSize; this.loader = new THREE.TextureLoader(); this.busy = 0; this.wait = [];
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.cam = new THREE.Camera();
     this.gen = new THREE.ShaderMaterial({
       uniforms: { t: { value: null }, k: { value: 1 }, mode: { value: 0 } }, depthTest: false, depthWrite: false,
@@ -198,19 +198,22 @@ export class MatLib {
     this.gen.uniforms.t.value = src; this.gen.uniforms.mode.value = mode; this.gen.uniforms.k.value = k; this.quad.material = this.gen;
     const old = this.r.getRenderTarget(); this.r.setRenderTarget(rt); this.r.render(this.quad, this.cam); this.r.setRenderTarget(old); return rt.texture;
   }
+  // phones: only a few big pictures are held decoded at once, and none above 1024 stays on the card
+  async gate(f) { if (this.q.name !== 'low') return f(); while (this.busy >= 4) await new Promise(r => this.wait.push(r)); this.busy++; try { return await f(); } finally { this.busy--; this.wait.shift()?.(); } }
+  shrink(t) { const i = t.image, k = 1024 / Math.max(i.width, i.height); if (this.q.name !== 'low' || k >= 1) return; const c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, c.width, c.height); t.image = c; }
   async scan(name) {
     if (this.tex[name]) return this.tex[name];
-    return this.tex[name] = (async () => {
+    return this.tex[name] = this.gate(async () => {
       const t = await this.loader.loadAsync(`${this.base}tex/${name}.webp`);
       t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.colorSpace = THREE.NoColorSpace;
       const hr = this.json.hr[name] || [-.001, .001], sz = this.json.size[name] || 1;
       const k = (hr[1] - hr[0]) / (sz / 1024);
-      const out = { a: this._rt(this.S, t, 0, k), m: this._rt(this.S / 2, t, 1, 1) }; t.dispose(); return out;
-    })();
+      const out = { a: this._rt(this.S, t, 0, k), m: this._rt(this.S / 2, t, 1, 1) }; t.dispose(); t.image = null; return out;
+    });
   }
   async image(f, srgb = true) {
     const key = f + srgb; if (this.imgs[key]) return this.imgs[key];
-    return this.imgs[key] = (async () => { const t = await this.loader.loadAsync(this.base + 'img/' + f); t.flipY = false; t.needsUpdate = true; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = this.q.aniso; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+    return this.imgs[key] = this.gate(async () => { const t = await this.loader.loadAsync(this.base + 'img/' + f); this.shrink(t); t.flipY = false; t.needsUpdate = true; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = this.q.aniso; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
   }
   async get(name, zone, lm = true) {
     name = name.replace(/\.\d{3}$/, ''); const key = name + '|' + zone.name + '|' + lm;
@@ -252,7 +255,7 @@ export class MatLib {
     const mat = new THREE.ShaderMaterial({ depthTest: false, uniforms: { a: { value: ts[0] || blk }, b: { value: ts[1] || blk }, c: { value: ts[2] || blk }, d: { value: ts[3] || blk } }, vertexShader: this.gen.vertexShader, fragmentShader: 'varying vec2 v; uniform sampler2D a,b,c,d; void main(){ gl_FragColor=vec4(texture2D(a,v).r,texture2D(b,v).r,texture2D(c,v).r,texture2D(d,v).r); }' });
     for (const t of ts) if (t) { t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; }
     const S = size || ts[0].image.width; const rt = new THREE.WebGLRenderTarget(S, S, { depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
-    this.quad.material = mat; this.r.setRenderTarget(rt); this.r.render(this.quad, this.cam); this.r.setRenderTarget(null); ts.forEach(t => t && t.dispose());
+    this.quad.material = mat; this.r.setRenderTarget(rt); this.r.render(this.quad, this.cam); this.r.setRenderTarget(null); ts.forEach(t => { if (t) { t.dispose(); t.image = null; } });
     zone.u.uLM.value = rt.texture; zone.u.uRange.value.set(...['s', 'o', 'e', 'f'].map(g => ranges[atlas + '_' + g] || 0));
   }
 }
