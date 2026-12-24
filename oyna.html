@@ -2,22 +2,32 @@
 <html lang="tr"><head><meta charset="utf-8"><title>Oyun Sandığı</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Tarayıcıda oynanan ücretsiz oyunlar.">
-<meta property="og:title" content="Oyun Sandığı"><meta property="og:description" content="Tarayıcıda oynanan ücretsiz oyunlar."><meta property="og:image" content="kapak/paylas.jpg">
-<meta name="theme-color" content="#e0261f"><link rel="icon" href="ikon.svg"><link rel="stylesheet" href="stil.css"></head>
-<body class="oynasayfa"><header class="ust"><div class="kap"><a class="logo" href="./"><svg viewBox="0 0 58 52" aria-hidden="true"><path d="M7 25C7 9 15 4 29 4s22 5 22 21z" fill="#8a4b16" stroke="#33100c" stroke-width="4"/><rect x="4" y="24" width="50" height="24" rx="4" fill="#b8681f" stroke="#33100c" stroke-width="4"/><path d="M14 6v42M44 6v42" stroke="#ffc21a" stroke-width="5"/><rect x="22" y="19" width="14" height="16" rx="3" fill="#ffc21a" stroke="#33100c" stroke-width="3"/><circle cx="29" cy="27" r="2.6" fill="#33100c"/></svg><span>Oyun Sandığı</span></a><span class="ad" id="ad"></span><button class="dugme" id="tam" type="button" hidden>Tam ekran</button></div></header>
-<main class="sahne" id="sahne" style="padding:0"><div class="giris" id="giris"><div><h1 id="h"></h1><p id="a"></p><p class="uyari" id="u" hidden></p><button class="basla" id="b" type="button">Oyna</button><ul class="tuslar" id="t"></ul><p class="kucuk" id="n" hidden></p></div></div></main>
+<meta property="og:title" content="Oyun Sandığı"><meta property="og:description" content="Tarayıcıda oynanan ücretsiz oyunlar."><meta property="og:image" content="https://oyunsandigim.github.io/oyun-sandigi/kapak/paylas.jpg">
+<meta name="theme-color" content="#111214"><link rel="icon" href="ikon.svg"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Oyun Sandığı">
+<link rel="stylesheet" href="stil.css"></head>
+<body class="oynasayfa"><header class="ust"><div class="kap"><a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12.5 5.2 4.6A2.2 2.2 0 0 1 7.3 3h17.4a2.2 2.2 0 0 1 2.1 1.6l2.2 7.9z" fill="#ff5a1f"/><path d="M3 15h26v11.8a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 26.8z" fill="#fff"/><path d="m13 17.7 7.6 4.3-7.6 4.3z" fill="#111214"/></svg><span>Oyun Sandığı</span></a><span class="ad" id="ad"></span><button class="dugme" id="tam" type="button" hidden>Tam ekran</button></div></header>
+<main class="sahne" id="sahne"><div class="tanit" id="giris"><div class="giris"><div><h1 id="h"></h1><p id="a"></p><button class="basla" id="b" type="button"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z"/></svg>Oyna</button><ul class="tuslar" id="t"></ul><p class="kucuk" id="i" hidden></p><p class="kucuk" id="u" hidden></p></div></div><div class="detay"><div class="kareler" id="k"></div><dl id="oz"></dl></div></div>
+<div class="araclar" id="araclar" hidden><button type="button" id="cik" aria-label="Oyundan çık"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="tam2" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+<div class="cevir" id="cevir" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="20" width="36" height="21" rx="3"/><path d="M10 14c3-6 8-9 14-9s11 3 14 9M38 7v7h-7"/></svg><h2>Telefonunu yan çevir</h2><p>Oyun yan tutunca bütün ekranı kaplar ve çok daha iyi görünür.</p><button class="dugme" type="button" id="dikdur">Böyle devam et</button></div></main>
 <script src="oyunlar.js"></script><script>{
 const $ = i => document.getElementById(i), o = OYUNLAR.find(x => x.id === new URLSearchParams(location.search).get('o'));
 if (!o) location.replace('./'); else {
-  document.title = o.ad + ' | Oyun Sandığı'; $('ad').textContent = $('h').textContent = o.ad; $('a').textContent = o.aciklama; $('giris').style.setProperty('--r', `url("${o.kapak[0]}")`);
-  if (o.uyari) { $('u').textContent = o.uyari; $('u').hidden = false; } if (o.not) { $('n').textContent = o.not; $('n').hidden = false; }
-  if (!matchMedia('(pointer:coarse)').matches) $('t').append(...(o.kontrol || []).map(([k, v]) => { const l = document.createElement('li'), d = document.createElement('kbd'); d.textContent = k; l.append(d, v); return l; }));
+  const dokun = matchMedia('(pointer:coarse)').matches, S = $('sahne'), kok = document.documentElement, ac = kok.requestFullscreen || kok.webkitRequestFullscreen, izin = !!ac && (document.fullscreenEnabled ?? document.webkitFullscreenEnabled ?? true) !== false, dolu = () => !!(document.fullscreenElement || document.webkitFullscreenElement), uygulama = navigator.standalone || matchMedia('(display-mode:fullscreen)').matches || matchMedia('(display-mode:standalone)').matches;
+  document.title = o.ad + ' | Oyun Sandığı'; $('ad').textContent = $('h').textContent = o.ad; $('a').textContent = o.aciklama; $('giris').firstElementChild.style.setProperty('--r', `url("${dokun && innerHeight > innerWidth && o.afisDik || o.afis || o.kapak[0]}")`);
+  $('u').textContent = [o.uyari, o.not].filter(Boolean).join(' '); $('u').hidden = !$('u').textContent;
+  $('k').append(...o.kapak.slice(0, 4).map(s => { const i = new Image(); i.src = s; i.alt = o.ad + ' oyunundan bir kare'; i.loading = 'lazy'; return i; })); $('oz').append(...[['Tür', o.kategori.join(', ')], ['Cihaz', o.cihaz], ['Fiyat', 'Ücretsiz, üyelik yok']].filter(x => x[1]).map(([k, v]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; d.append(a, b); return d; }));
+  if (!dokun) $('t').append(...(o.kontrol || []).map(([k, v]) => { const l = document.createElement('li'), d = document.createElement('kbd'); d.textContent = k; l.append(d, v); return l; })); else $('t').hidden = true;
+  // iPhone Safari sitelere tam ekran izni vermez; ana ekrana eklenen site ise çubuksuz açılır
+  if (dokun && !izin && !uygulama) { $('i').textContent = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? 'iPhone’da tam ekran için: Safari’de Paylaş düğmesine bas, “Ana Ekrana Ekle”yi seç ve oyunu ana ekrandaki simgeden aç.' : 'Tam ekran için bu sayfayı Chrome’da aç.'; $('i').hidden = false; }
+  const buyut = async () => { try { await (S.requestFullscreen ? S.requestFullscreen({ navigationUI: 'hide' }) : S.webkitRequestFullscreen()); } catch { return; } if (dokun) screen.orientation?.lock?.('landscape').catch(() => {}); };
   $('b').onclick = () => {
-    const f = document.createElement('iframe'); f.src = 'oyunlar/' + o.id + '/index.html'; f.title = o.ad; f.allow = 'fullscreen; autoplay; gamepad'; f.onload = () => f.contentWindow?.focus(); $('sahne').replaceChildren(f); $('tam').hidden = !document.fullscreenEnabled;
-    // telefonda oyun bütün ekranı kaplar; desteklemeyen telefonda (iPhone) şeridin altında oynanır
-    if (matchMedia('(pointer:coarse)').matches && document.fullscreenEnabled) $('sahne').requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+    const f = document.createElement('iframe'); f.src = 'oyunlar/' + o.id + '/index.html'; f.title = o.ad; f.allow = 'fullscreen; autoplay; gamepad; screen-wake-lock'; $('giris').replaceWith(f); $('tam').hidden = !izin;
+    f.onload = () => { f.contentWindow?.focus(); /* ilk istek kaçarsa oyuna ilk dokunuşta yeniden dener */ if (dokun && izin) try { f.contentDocument.addEventListener('pointerup', function g() { f.contentDocument.removeEventListener('pointerup', g, true); if (!dolu()) buyut(); }, true); } catch {} };
+    if (dokun) { document.body.classList.add('oyunda'); $('araclar').hidden = false; $('tam2').hidden = !izin; $('cevir').hidden = false; if (izin) buyut(); }
     try { const s = JSON.parse(localStorage.getItem('sandik_son')) || []; localStorage.setItem('sandik_son', JSON.stringify([o.id, ...s.filter(i => i !== o.id)].slice(0, 10))); } catch {}
   };
-  $('tam').onclick = async () => { try { await $('sahne').requestFullscreen(); } catch {} $('sahne').querySelector('iframe')?.contentWindow?.focus(); };
+  $('dikdur').onclick = () => $('cevir').hidden = true; $('cik').onclick = () => location.reload();
+  $('tam').onclick = $('tam2').onclick = async () => { await buyut(); S.querySelector('iframe')?.contentWindow?.focus(); };
 }
 }</script></body></html>
