@@ -25,11 +25,11 @@ kbd{font:600 13px Ba,sans-serif;min-width:25px;height:25px;padding:0 6px;display
 #inv{position:fixed;right:calc(24px + env(safe-area-inset-right));top:calc(24px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:3px;align-items:flex-end;font-size:15px;color:#d8cfbc;text-shadow:0 1px 5px #000;pointer-events:none;opacity:.75}
 #toast{position:fixed;left:50%;top:21%;transform:translateX(-50%);width:max-content;max-width:84vw;text-align:center;opacity:0;transition:opacity .4s;text-shadow:0 1px 7px #000,0 0 2px #000;pointer-events:none;font:italic 500 clamp(19px,2.3vw,24px)/1.3 Co,serif}#toast.on{opacity:1}
 #choice{position:fixed;left:50%;bottom:calc(21vh + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;flex-direction:column;gap:9px;width:min(560px,90vw)}#choice.on{display:flex}
-#choice button{all:unset;cursor:pointer;display:flex;gap:13px;align-items:center;padding:11px 16px;min-height:46px;background:linear-gradient(90deg,#000b,#0006);border-left:2px solid #ffffff55;font-size:17px;transition:.2s;box-sizing:border-box}#choice button:hover,#choice button:focus-visible{background:#1c140bdd;border-color:#e8b978;padding-left:22px}
+body:not(.touch) #choice::after{content:"Seçmek için numarasına bas";font-size:14px;color:#cfc5b2;text-shadow:0 1px 4px #000;padding-left:18px}#choice button{all:unset;cursor:pointer;display:flex;gap:13px;align-items:center;padding:11px 16px;min-height:46px;background:linear-gradient(90deg,#000b,#0006);border-left:2px solid #ffffff55;font-size:17px;transition:.2s;box-sizing:border-box}#choice button:hover,#choice button:focus-visible{background:#1c140bdd;border-color:#e8b978;padding-left:22px}
 #station{position:fixed;left:50%;bottom:calc(3.2vh + env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0;transition:.4s;text-shadow:0 1px 5px #000;font-size:15px;color:#d6cdbb;pointer-events:none;text-align:center;width:90vw}#station.on{opacity:1}
 #station.on~#sub{bottom:calc(11.5vh + env(safe-area-inset-bottom))}
 .btn{all:unset;box-sizing:border-box;position:fixed;display:none;place-items:center;cursor:pointer;border-radius:50%;background:#0007;border:1.5px solid #ffffff66;width:58px;height:58px;font-weight:600;font-size:14px;text-align:center}
-#back{right:calc(24px + env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));border-radius:6px;width:auto;padding:0 18px;height:46px}#back.on{display:grid}
+#back{right:calc(24px + env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));border-radius:6px;width:auto;padding:0 18px;height:46px}#back.on{display:flex;align-items:center;gap:10px}#back kbd,#doc kbd{font:600 15px/1 inherit;font-family:inherit;border:1.5px solid #ffffff8c;border-bottom-width:3px;border-radius:5px;padding:5px 9px;background:#0006;color:#fff}.touch #back kbd,.touch #doc .pc,body:not(.touch) #doc .ph{display:none}
 .touch.play #use{display:grid;right:calc(28px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));width:76px;height:76px}.touch.play #lamp{display:grid;right:calc(120px + env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom))}.touch #back{bottom:calc(196px + env(safe-area-inset-bottom))}
 .touch.play #stick{display:block;left:calc(26px + env(safe-area-inset-left));bottom:calc(34px + env(safe-area-inset-bottom));width:128px;height:128px;background:#ffffff0d}#stick i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#ffffff40}
 #doc{position:fixed;inset:0;display:none;background:#000c;place-items:center;overflow:auto;cursor:pointer;touch-action:pan-y}#doc.on{display:grid}#doc div{display:flex;gap:34px;align-items:center;justify-content:center;flex-wrap:wrap;padding:3vh 5vw}#doc img{max-height:88vh;max-width:min(88vw,900px);box-shadow:0 22px 80px #000;filter:brightness(.86) contrast(1.03)}#doc p{max-width:340px;white-space:pre-line;font:500 21px/1.45 Co,serif;color:#efe6d2}#doc small{position:fixed;right:22px;bottom:18px;color:#cbbfa8;font-size:15px}
@@ -50,10 +50,10 @@ kbd{font:600 13px Ba,sans-serif;min-width:25px;height:25px;padding:0 6px;display
 <div class="lay lb" id="bars"></div>
 <div id="dot"></div><div id="prompt"><kbd>E</kbd><span></span></div><div id="obj"></div><div id="inv"></div><div id="toast"></div>
 <div class="btn" id="stick"><i></i></div><button class="btn" id="use">Kullan</button><button class="btn" id="lamp">Fener</button>
-<div id="station"></div><button class="btn" id="back">Geri çekil</button>
+<div id="station"></div><button class="btn" id="back"><kbd>Q</kbd>Geri çekil</button>
 <div class="lay" id="fade"></div><div id="sub" role="status"></div><div id="choice"></div>
 <div id="card"><h2></h2><p></p></div>
-<div id="doc"><div><img alt=""><p></p></div><small>Kapatmak için tıkla</small></div>
+<div id="doc"><div><img alt=""><p></p></div><small><span class="pc"><kbd>Q</kbd> Kapat</span><span class="ph">Kapatmak için dokun</span></small></div>
 <div id="over"><h2>KAYBETTİN</h2><p></p><div class="row"><button id="retry" type="button">Tekrar dene</button><button id="quit" type="button">Ana menü</button></div></div>
 <div id="pause"><h2>Duraklatıldı</h2><label for="sens">Fare hassasiyeti<input id="sens" type="range" min="0.3" max="2.2" step="0.05" value="1"></label><label for="bri">Parlaklık<input id="bri" type="range" min="0.7" max="1.9" step="0.05" value="1.1"></label><button id="resume">Devam et</button></div>
 <div id="menu"><h1>Son <br>Fener</h1><p class="lead">14 Aralık gecesi, saat ikiyi on yedi geçe. Kırk üç yıldır susan bir telsiz konuşmaya başlıyor.</p>
@@ -61,5 +61,5 @@ kbd{font:600 13px Ba,sans-serif;min-width:25px;height:25px;padding:0 6px;display
 <div class="row" id="go" hidden style="display:none"><button id="start">Oyna</button><button id="cont" class="g" hidden>Devam et</button><button id="qual" class="g"></button></div>
 <p class="help"><span>Kulaklıkla, karanlıkta oyna. Korku oyunudur: ani irkiltici anlar ve kovalamaca içerir. Üç son var.</span> <span class="kbd"> Yürü: W A S D, bak: fare, kullan: E, el feneri: F, hızlı yürü: Shift.</span><span class="tch">Telefonu yan çevir. Sol çubukla yürü, ekranı kaydırarak bak.</span></p></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module" src="src/main.js"></script>
+<script type="module" src="src/main.js" onerror="document.querySelector('#load').textContent='Oyun dosyaları bulunamadı. Siteye ana sayfadan girip tekrar dene.'"></script>
 </body></html>
