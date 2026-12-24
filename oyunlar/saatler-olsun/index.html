@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Saatler Olsun</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="2-4 kişilik, zamanda işbirliği oyunu."><meta name="theme-color" content="#14100f">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script></head>
+<body><canvas id="tuval"></canvas><div id="perde"></div><div id="arayuz"></div>
+<div id="cokus" hidden style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#14100f;color:#fff;font:600 18px system-ui;z-index:99"><p></p></div>
+<style>#cokus[hidden]{display:none!important}#perde{position:fixed;inset:0;background:#14100f;opacity:0;transition:opacity .45s;pointer-events:none}#perde.ac{opacity:1}#tuval{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}</style>
+<script type="module" src="src/main.js"></script></body></html>

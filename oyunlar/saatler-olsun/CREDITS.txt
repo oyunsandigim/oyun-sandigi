@@ -1,0 +1,14 @@
+SAATLER OLSUN (demo)
+
+3D motoru: three.js r180 (MIT), https://threejs.org
+Yazı tipi: Baloo 2 (SIL Open Font License 1.1), bkz. assets/font/OFL.txt
+Konuşmalar: elevenlabs.io ile üretildi.
+Müzik ve ses efektleri: bu oyun için kodla sentezlendi.
+Yüzey dokuları: bir kısmı bu oyun için kodla üretildi; bir kısmı Poly Haven ve ambientCG (CC0)
+  taramalarından, @zaisma/materials-realistic paketiyle türetildi. Copyright (c) 2026 Zaisma LLC,
+  PolyForm Shield 1.0.0, https://polyformproject.org/licenses/shield/1.0.0
+Modeller, karakterler ve bölümler: bu oyun için kodla yapıldı.
+
+Çok oyunculu: oyuncular birbirine tarayıcılar arası (WebRTC) bağlanır. Buluşma için ücretsiz açık
+servisler kullanılır: PeerJS Cloud, EMQX, HiveMQ, Eclipse Mosquitto. Buluşma mesajları oda kodundan
+türetilen anahtarla şifrelenir. Sesli sohbet kaydedilmez.

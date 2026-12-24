@@ -1,0 +1,10 @@
+SAATLER OLSUN - ses kaynakları
+
+Müzik ve efektler: bu oyun için özgün olarak bestelendi ve bilgisayarda sentezlendi
+(tel, nefesli, vurmalı ve ses modelleri). Hazır örnek ya da kütüphane kullanılmadı.
+Seslendirme (konusma.mp3): ElevenLabs yapay zekâ sesleri (ücretsiz plan; elevenlabs.io).
+
+muzik-ana0 / ana1 / ana2 : aynı ezginin Geçmiş / Şimdi / Gelecek düzenlemesi, aynı uzunlukta
+muzik-menu, muzik-kayik, muzik-patron : döngü.  muzik-son : tek sefer
+efekt.mp3 : bütün efektler tek şeritte (tablo src/ses.js içinde)
+konusma.mp3 : bütün konuşmalar art arda (bayt tablosu src/ses.js içinde)
