@@ -12,13 +12,13 @@ export class Kati {
   }
   don(d) { this.donus = d; this.c = Math.cos(d); this.s = Math.sin(d); }
   // pos = merkez; farkı saklar ki üstündeki oyuncu da taşınsın
-  tasi(x, y, z, donus = this.donus) { this.dx += x - this.x; this.dy += y - this.y; this.dz += z - this.z; this.dd += donus - this.donus; this.x = x; this.y = y; this.z = z; if (donus !== this.donus) this.don(donus); }
+  tasi(x, y, z, donus = this.donus) { if (x !== this.x || y !== this.y || z !== this.z || donus !== this.donus) this.oynar = true; this.dx += x - this.x; this.dy += y - this.y; this.dz += z - this.z; this.dd += donus - this.donus; this.x = x; this.y = y; this.z = z; if (donus !== this.donus) this.don(donus); }
   tepe(lz, lx = 0) { return this.tip === 'rampa' ? this.y - this.hy + this.hy * 2 * Math.min(1, Math.max(0, (this.hz - lz) / (this.hz * 2))) : this.y + this.hy + lx * this.ex + lz * this.ez; }
 }
 
 export class Fizik {
   constructor() { this.katilar = []; }
-  ekle(k) { this.katilar.push(k); return k; }
+  ekle(k) { k.no = this.katilar.length; this.katilar.push(k); return k; } // no: bütün cihazlarda aynı sıra (ad'lar tekrar edebilir)
   temizle() { this.katilar.length = 0; }
   kareSonu() { for (const k of this.katilar) k.dx = k.dy = k.dz = k.dd = 0; }
 
