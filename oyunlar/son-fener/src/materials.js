@@ -199,7 +199,7 @@ export class MatLib {
     const old = this.r.getRenderTarget(); this.r.setRenderTarget(rt); this.r.render(this.quad, this.cam); this.r.setRenderTarget(old); return rt.texture;
   }
   // phones: only a few big pictures are held decoded at once, and none above 1024 stays on the card
-  async gate(f) { if (this.q.name !== 'low') return f(); while (this.busy >= 4) await new Promise(r => this.wait.push(r)); this.busy++; try { return await f(); } finally { this.busy--; this.wait.shift()?.(); } }
+  async gate(f) { if (this.q.name !== 'low' && !this.q.phone) return f(); while (this.busy >= 4) await new Promise(r => this.wait.push(r)); this.busy++; try { return await f(); } finally { this.busy--; this.wait.shift()?.(); } }
   shrink(t) { const i = t.image, k = 1024 / Math.max(i.width, i.height); if (this.q.name !== 'low' || k >= 1) return; const c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, c.width, c.height); t.image = c; }
   async scan(name) {
     if (this.tex[name]) return this.tex[name];

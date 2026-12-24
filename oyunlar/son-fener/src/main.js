@@ -7,8 +7,14 @@ import { Game } from './game.js';
 const $ = s => document.querySelector(s), base = 'assets/', V = (x, y, z) => new THREE.Vector3(x, y, z);
 const coarse = matchMedia('(pointer:coarse)').matches; if (coarse) document.body.classList.add('touch');
 const Q = { low: { name: 'low', texSize: 512, lmSize: 1024, aniso: 2, shadow: 512, env: 64, msaa: 0, ao: false, volSteps: 8, volScale: 5, pr: 1.0, ext: 'low', px: 1.0 }, mid: { name: 'mid', texSize: 1024, lmSize: 2048, aniso: 4, shadow: 1024, env: 128, msaa: 2, ao: true, volSteps: 14, volScale: 4, pr: 1.25, ext: 'mid', px: 2.1 }, high: { name: 'high', texSize: 1024, lmSize: 2048, aniso: 8, shadow: 2048, env: 256, msaa: 4, ao: true, volSteps: 22, volScale: 3, pr: 1.6, ext: 'high', px: 3.4 } };
-const names = { low: 'Düşük', mid: 'Orta', high: 'Yüksek' }; const guess = () => { if (coarse) return 'low'; try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /RTX|GTX 1[06]|RX [5-9]\d|Radeon Pro|Apple M[2-9]|Apple M1 (Pro|Max)|Arc/i.test(n) ? 'high' : /SwiftShader|llvmpipe|Basic Render/i.test(n) ? 'low' : 'mid'; } catch { return 'mid'; } }; // discrete GPUs start on the top preset
-let qn; try { qn = localStorage.getItem('sonfener_q') || guess(); } catch { qn = guess(); } const hashQ = /^#q-(low|mid|high)$/.exec(location.hash); if (hashQ) qn = hashQ[1]; const q = Q[qn] || Q.mid;
+// phones get their own numbers: sharp picture and full light maps, smaller surface textures so memory stays in bounds
+if (coarse) { Object.assign(Q.low, { px: 1.25, pr: 1.5, aniso: 4 }); Object.assign(Q.mid, { texSize: 768, shadow: 1024, env: 128, volSteps: 10, volScale: 5, pr: 2.2, px: 2.0, phone: 1 }); Object.assign(Q.high, { texSize: 1024, shadow: 1024, env: 128, msaa: 4, volSteps: 14, volScale: 4, pr: 3, px: 2.9, ext: 'mid', phone: 1 }); }
+const phoneGuess = () => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return (navigator.deviceMemory || 8) < 4 || /Mali-(4|T|G3|G5[12])|Adreno \(TM\) ([345]\d\d|60\d|61\d)|PowerVR/i.test(n) ? 'low' : 'mid'; } catch { return 'low'; } };
+const names = { low: 'Düşük', mid: 'Orta', high: 'Yüksek' }; const guess = () => { if (coarse) return phoneGuess(); try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /RTX|GTX 1[06]|RX [5-9]\d|Radeon Pro|Apple M[2-9]|Apple M1 (Pro|Max)|Arc/i.test(n) ? 'high' : /SwiftShader|llvmpipe|Basic Render/i.test(n) ? 'low' : 'mid'; } catch { return 'mid'; } }; // discrete GPUs start on the top preset
+const QK = coarse ? 'sonfener_qt' : 'sonfener_q'; let qn; try { qn = localStorage.getItem(QK) || guess(); } catch { qn = guess(); } const hashQ = /^#q-(low|mid|high)$/.exec(location.hash); if (hashQ) qn = hashQ[1]; 
+// a phone that runs out of memory simply reloads the page: the mark is still there, so the next try takes the light preset
+if (coarse) try { if (localStorage.getItem('sonfener_yuk') && qn !== 'low') { qn = 'low'; localStorage.setItem(QK, 'low'); } localStorage.setItem('sonfener_yuk', '1'); const ok = () => { try { localStorage.removeItem('sonfener_yuk'); } catch {} }; addEventListener('pagehide', ok); document.addEventListener('visibilitychange', () => document.hidden && ok()); window.__yuk = ok; } catch {}
+const q = Q[qn] || Q.mid;
 const canvas = $('#c'), ui = new UI(); let r;
 const fail = m => { $('#load').textContent = m; };
 try { r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); } catch { fail('Bu tarayıcıda WebGL2 açılamadı. Güncel Chrome, Edge veya Safari ile dene.'); throw 0; }
@@ -42,8 +48,8 @@ async function warm() {
 }
 let started = false, menuT = 0;
 function ready() {
-  $('#loading').style.display = 'none'; const go = $('#go'); go.hidden = false; go.style.display = ''; $('#qual').textContent = 'Grafik: ' + names[q.name]; let sv = null; try { sv = JSON.parse(localStorage.getItem('sonfener1')); } catch {} if (sv?.S) $('#cont').hidden = false; ui.fade(0, 2.5);
-  $('#start').onclick = () => begin(null); $('#cont').onclick = () => begin(sv); $('#qual').onclick = () => { const o = ['low', 'mid', 'high'], n = o[(o.indexOf(q.name) + 1) % 3]; try { localStorage.setItem('sonfener_q', n); } catch {} location.reload(); };
+  $('#loading').style.display = 'none'; setTimeout(() => window.__yuk?.(), 15000); const go = $('#go'); go.hidden = false; go.style.display = ''; $('#qual').textContent = 'Grafik: ' + names[q.name]; let sv = null; try { sv = JSON.parse(localStorage.getItem('sonfener1')); } catch {} if (sv?.S) $('#cont').hidden = false; ui.fade(0, 2.5);
+  $('#start').onclick = () => begin(null); $('#cont').onclick = () => begin(sv); $('#qual').onclick = () => { const o = ['low', 'mid', 'high'], n = o[(o.indexOf(q.name) + 1) % 3]; try { localStorage.setItem(QK, n); } catch {} location.reload(); };
   try { if (sessionStorage.getItem('sonfener_go') === 'choice' && sv) { sessionStorage.removeItem('sonfener_go'); $('#cont').textContent = 'Seçime dön'; } } catch {}
   canvas.addEventListener('contextmenu', e => e.preventDefault()); r.setAnimationLoop(loop);
 }
@@ -67,10 +73,11 @@ document.addEventListener('visibilitychange', () => { document.hidden ? audio?.s
 let last = 0, T = 0, paused = false, raw = 16; const beam = { on: false, pos: V(0, 14.75, 0), dir: V(1, 0, 0), intensity: 0 };
 // the picture gets lighter in small steps when frames are late; it never climbs back in play, so it cannot swing to and fro
 const perf = { n: 0, buf: [], slow: 0, flat: 0, m: 0, steps: [] };
-{ const sc = k => () => { scale = k; size(); }, st = perf.steps; if (q.msaa > 2) st.push(() => { q.msaa = 2; size(); }); st.push(sc(.86), () => { world.shEvery = 2; post.offAO = q.name !== 'high'; }, () => { game.thin?.(.55); q.msaa = 0; size(); }, sc(.72), () => { post.offAO = true; game.thin?.(.3); }, sc(.6), sc(.5)); }
+{ const sc = k => () => { scale = k; size(); }, st = perf.steps; if (q.msaa > 2) st.push(() => { q.msaa = 2; size(); }); st.push(sc(.86), () => { world.shEvery = 2; post.offAO = q.name !== 'high'; }, () => { game.thin?.(.55); q.msaa = 0; size(); }, sc(coarse ? .78 : .72), () => { post.offAO = true; game.thin?.(.3); }, sc(coarse ? .7 : .6)); if (!coarse) st.push(sc(.5)); }
+const late = coarse ? 37 : 21.5; // a phone may sit at 30 frames (battery saver does that): sharpness is worth more there
 function tune(ms) {
-  if (document.hidden) return; perf.buf.push(ms); if (perf.buf.length < 45) return; const b = perf.buf.sort((x, y) => x - y), m = b[22]; perf.buf = []; if (m > 21.5) perf.slow++; else perf.slow = Math.max(0, perf.slow - 1);
-  if (perf.slow > (m > 34 ? 0 : 1) && perf.n < perf.steps.length) { if (perf.n && m > perf.m * .96) { if (++perf.flat > 2) { perf.n = 99; return; } } else perf.flat = 0; perf.m = m; perf.steps[perf.n++](); perf.slow = 0; }
+  if (document.hidden) return; perf.buf.push(ms); if (perf.buf.length < 45) return; const b = perf.buf.sort((x, y) => x - y), m = b[22]; perf.buf = []; if (m > late) perf.slow++; else perf.slow = Math.max(0, perf.slow - 1);
+  if (perf.slow > (m > (coarse ? 50 : 34) ? 0 : 1) && perf.n < perf.steps.length) { if (perf.n && m > perf.m * .96) { if (++perf.flat > 2) { perf.n = 99; scale = perf.keep ?? 1; size(); return; } } else { perf.flat = 0; perf.keep = scale; } perf.m = m; perf.steps[perf.n++](); perf.slow = 0; }
 }
 function loop(now) { if (paused) return; raw = Math.max(0, now - last); const dt = Math.min(.05, raw / 1000 || .016); last = now; if (raw < 1000) tune(raw); frame(dt); }
 function frame(dt, render = true) {
